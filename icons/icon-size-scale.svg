@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300">
+  <!-- Background -->
+  <rect width="800" height="300" fill="#0A1628"/>
+
+  <!-- Title -->
+  <text x="40" y="28" fill="#FFFFFF" font-family="'SF Mono', 'Fira Code', Consolas, monospace" font-size="14" font-weight="600">Icon Size Scale / 图标尺寸阶梯</text>
+  <line x1="40" y1="38" x2="760" y2="38" stroke="#1E2D3D" stroke-width="1"/>
+
+  <!-- Pixel Grid for 12px icon (12x12 cells at 8px each = 96x96) -->
+  <g opacity="0.5">
+    <rect x="32" y="74" width="96" height="96" fill="#0D1F35" rx="2"/>
+    <!-- Vertical grid lines -->
+    <line x1="32" y1="74" x2="32" y2="170" stroke="#152238" stroke-width="0.5"/>
+    <line x1="40" y1="74" x2="40" y2="170" stroke="#152238" stroke-width="0.5"/>
+    <line x1="48" y1="74" x2="48" y2="170" stroke="#152238" stroke-width="0.5"/>
+    <line x1="56" y1="74" x2="56" y2="170" stroke="#152238" stroke-width="0.5"/>
+    <line x1="64" y1="74" x2="64" y2="170" stroke="#152238" stroke-width="0.5"/>
+    <line x1="72" y1="74" x2="72" y2="170" stroke="#152238" stroke-width="0.5"/>
+    <line x1="80" y1="74" x2="80" y2="170" stroke="#152238" stroke-width="0.5"/>
+    <line x1="88" y1="74" x2="88" y2="170" stroke="#152238" stroke-width="0.5"/>
+    <line x1="96" y1="74" x2="96" y2="170" stroke="#152238" stroke-width="0.5"/>
+    <line x1="104" y1="74" x2="104" y2="170" stroke="#152238" stroke-width="0.5"/>
+    <line x1="112" y1="74" x2="112" y2="170" stroke="#152238" stroke-width="0.5"/>
+    <line x1="120" y1="74" x2="120" y2="170" stroke="#152238" stroke-width="0.5"/>
+    <line x1="128" y1="74" x2="128" y2="170" stroke="#152238" stroke-width="0.5"/>
+    <!-- Horizontal grid lines -->
+    <line x1="32" y1="74" x2="128" y2="74" stroke="#152238" stroke-width="0.5"/>
+    <line x1="32" y1="82" x2="128" y2="82" stroke="#152238" stroke-width="0.5"/>
+    <line x1="32" y1="90" x2="128" y2="90" stroke="#152238" stroke-width="0.5"/>
+    <line x1="32" y1="98" x2="128" y2="98" stroke="#152238" stroke-width="0.5"/>
+    <line x1="32" y1="106" x2="128" y2="106" stroke="#152238" stroke-width="0.5"/>
+    <line x1="32" y1="114" x2="128" y2="114" stroke="#152238" stroke-width="0.5"/>
+    <line x1="32" y1="122" x2="128" y2="122" stroke="#152238" stroke-width="0.5"/>
+    <line x1="32" y1="130" x2="128" y2="130" stroke="#152238" stroke-width="0.5"/>
+    <line x1="32" y1="138" x2="128" y2="138" stroke="#152238" stroke-width="0.5"/>
+    <line x1="32" y1="146" x2="128" y2="146" stroke="#152238" stroke-width="0.5"/>
+    <line x1="32" y1="154" x2="128" y2="154" stroke="#152238" stroke-width="0.5"/>
+    <line x1="32" y1="162" x2="128" y2="162" stroke="#152238" stroke-width="0.5"/>
+    <line x1="32" y1="170" x2="128" y2="170" stroke="#152238" stroke-width="0.5"/>
+    <!-- Grid border -->
+    <rect x="32" y="74" width="96" height="96" fill="none" stroke="#1E3048" stroke-width="1" rx="2"/>
+  </g>
+  <!-- "8px grid" label -->
+  <text x="80" y="68" text-anchor="middle" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="7">8px pixel grid</text>
+
+  <!-- Baseline -->
+  <line x1="20" y1="170" x2="780" y2="170" stroke="#233554" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="786" y="173" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="7">baseline</text>
+
+  <!-- === 12px / xs === -->
+  <!-- Annotation -->
+  <text x="80" y="55" text-anchor="middle" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="9">辅助标记</text>
+  <!-- Size dimension line -->
+  <line x1="74" y1="158" x2="74" y2="170" stroke="#00D4AA" stroke-width="0.5" opacity="0.6"/>
+  <line x1="86" y1="158" x2="86" y2="170" stroke="#00D4AA" stroke-width="0.5" opacity="0.6"/>
+  <text x="80" y="155" text-anchor="middle" fill="#00D4AA" font-family="'SF Mono', Consolas, monospace" font-size="7" opacity="0.7">12</text>
+  <!-- Home icon 12px -->
+  <g transform="translate(74, 158)" fill="none" stroke="#00D4AA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 1 7 L 6 1 L 11 7 L 11 11 L 1 11 Z"/>
+    <path d="M 4 11 L 4 8 L 8 8 L 8 11"/>
+  </g>
+  <!-- Label -->
+  <text x="80" y="190" text-anchor="middle" fill="#FFFFFF" font-family="'SF Mono', Consolas, monospace" font-size="11" font-weight="600">12 / xs</text>
+
+  <!-- === 16px / sm === -->
+  <!-- Annotation -->
+  <text x="240" y="55" text-anchor="middle" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="9">列表/表格内</text>
+  <!-- Home icon 16px -->
+  <g transform="translate(232, 154)" fill="none" stroke="#00D4AA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 1 9 L 8 1 L 15 9 L 15 15 L 1 15 Z"/>
+    <path d="M 6 15 L 6 10 L 10 10 L 10 15"/>
+  </g>
+  <!-- Label -->
+  <text x="240" y="190" text-anchor="middle" fill="#FFFFFF" font-family="'SF Mono', Consolas, monospace" font-size="11" font-weight="600">16 / sm</text>
+
+  <!-- === 20px / md === -->
+  <!-- Annotation -->
+  <text x="400" y="55" text-anchor="middle" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="9">导航/按钮内</text>
+  <!-- Home icon 20px -->
+  <g transform="translate(390, 150)" fill="none" stroke="#00D4AA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 1 11 L 10 1 L 19 11 L 19 19 L 1 19 Z"/>
+    <path d="M 7 19 L 7 13 L 13 13 L 13 19"/>
+  </g>
+  <!-- Label -->
+  <text x="400" y="190" text-anchor="middle" fill="#FFFFFF" font-family="'SF Mono', Consolas, monospace" font-size="11" font-weight="600">20 / md</text>
+
+  <!-- === 24px / lg === -->
+  <!-- Annotation -->
+  <text x="560" y="55" text-anchor="middle" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="9">侧边栏/标题</text>
+  <!-- Home icon 24px -->
+  <g transform="translate(548, 146)" fill="none" stroke="#00D4AA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 1 13 L 12 1 L 23 13 L 23 23 L 1 23 Z"/>
+    <path d="M 8 23 L 8 16 L 16 16 L 16 23"/>
+  </g>
+  <!-- Label -->
+  <text x="560" y="190" text-anchor="middle" fill="#FFFFFF" font-family="'SF Mono', Consolas, monospace" font-size="11" font-weight="600">24 / lg</text>
+
+  <!-- === 32px / xl === -->
+  <!-- Annotation -->
+  <text x="720" y="55" text-anchor="middle" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="9">空状态/大图标</text>
+  <!-- Home icon 32px -->
+  <g transform="translate(704, 138)" fill="none" stroke="#00D4AA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 1 17 L 16 1 L 31 17 L 31 31 L 1 31 Z"/>
+    <path d="M 11 31 L 11 21 L 21 21 L 21 31"/>
+  </g>
+  <!-- Label -->
+  <text x="720" y="190" text-anchor="middle" fill="#FFFFFF" font-family="'SF Mono', Consolas, monospace" font-size="11" font-weight="600">32 / xl</text>
+
+  <!-- Size comparison arrows between icons -->
+  <g stroke="#233554" stroke-width="0.5" fill="none" opacity="0.6">
+    <line x1="92" y1="164" x2="225" y2="164" stroke-dasharray="2 2"/>
+    <line x1="252" y1="164" x2="383" y2="164" stroke-dasharray="2 2"/>
+    <line x1="412" y1="164" x2="541" y2="164" stroke-dasharray="2 2"/>
+    <line x1="572" y1="164" x2="697" y2="164" stroke-dasharray="2 2"/>
+  </g>
+
+  <!-- Footer note -->
+  <text x="40" y="228" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="9">尺寸基于 4px 栅格系统  /  Sizes based on 4px grid system</text>
+  <text x="40" y="244" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="9">描边宽度 1.5px 随图标等比缩放  /  Stroke-width 1.5px scales proportionally</text>
+
+  <!-- Token reference -->
+  <rect x="40" y="260" width="720" height="24" rx="4" fill="#0D1F35" stroke="#1E3048" stroke-width="1"/>
+  <text x="52" y="276" fill="#8892B0" font-family="'SF Mono', Consolas, monospace" font-size="9">--icon-xs: 12px  |  --icon-sm: 16px  |  --icon-md: 20px  |  --icon-lg: 24px  |  --icon-xl: 32px</text>
+</svg>

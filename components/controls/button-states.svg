@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;display=swap');
+    </style>
+    <filter id="glowBtn" x="-30%" y="-60%" width="160%" height="220%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/>
+      <feFlood flood-color="#00D4AA" flood-opacity="0.3" result="color"/>
+      <feComposite in="color" in2="blur" operator="in" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="500" fill="#0A1628"/>
+
+  <!-- Header -->
+  <text x="40" y="26" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#8892B0" font-weight="600" letter-spacing="3">BUTTON STATES</text>
+  <line x1="40" y1="36" x2="860" y2="36" stroke="#1E3A5F" stroke-width="0.5"/>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- Row 1: DEFAULT                                  -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="24" y="84" font-family="'Courier New', monospace" font-size="10" fill="#4A5568" letter-spacing="1.5">DEFAULT</text>
+  <!-- Button -->
+  <rect x="200" y="65" width="148" height="40" rx="8" fill="#00D4AA"/>
+  <text x="274" y="90" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#060E1A" text-anchor="middle" font-weight="500">操作按钮</text>
+  <!-- CSS annotation -->
+  <text x="876" y="82" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">bg: #00D4AA | padding: 10px 24px</text>
+  <text x="876" y="96" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">radius: 8px | color: #060E1A</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- Row 2: HOVER                                    -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="24" y="169" font-family="'Courier New', monospace" font-size="10" fill="#4A5568" letter-spacing="1.5">HOVER</text>
+  <!-- Button with glow -->
+  <g filter="url(#glowBtn)">
+    <rect x="200" y="150" width="148" height="40" rx="8" fill="#00E8BB"/>
+    <text x="274" y="175" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#060E1A" text-anchor="middle" font-weight="500">操作按钮</text>
+  </g>
+  <!-- CSS annotation -->
+  <text x="876" y="167" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">bg: #00E8BB (lighter)</text>
+  <text x="876" y="181" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">box-shadow: 0 0 16px rgba(0,212,170,0.3)</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- Row 3: ACTIVE / PRESSED                         -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="24" y="254" font-family="'Courier New', monospace" font-size="10" fill="#4A5568" letter-spacing="1.5">ACTIVE</text>
+  <!-- Button scaled down -->
+  <g transform="translate(274, 245) scale(0.96) translate(-274, -245)">
+    <rect x="200" y="225" width="148" height="40" rx="8" fill="#00B894"/>
+    <text x="274" y="250" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#060E1A" text-anchor="middle" font-weight="500">操作按钮</text>
+  </g>
+  <!-- CSS annotation -->
+  <text x="876" y="242" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">bg: #00B894 (darker)</text>
+  <text x="876" y="256" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">transform: scale(0.96)</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- Row 4: FOCUS                                    -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="24" y="339" font-family="'Courier New', monospace" font-size="10" fill="#4A5568" letter-spacing="1.5">FOCUS</text>
+  <!-- Focus ring (outer) -->
+  <rect x="194" y="314" width="160" height="52" rx="12" fill="none" stroke="#00D4AA" stroke-width="2" opacity="0.5"/>
+  <!-- Button -->
+  <rect x="200" y="320" width="148" height="40" rx="8" fill="#00D4AA"/>
+  <text x="274" y="345" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#060E1A" text-anchor="middle" font-weight="500">操作按钮</text>
+  <!-- CSS annotation -->
+  <text x="876" y="332" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">outline: 2px solid #00D4AA</text>
+  <text x="876" y="346" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">outline-offset: 4px</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- Row 5: DISABLED                                 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="24" y="424" font-family="'Courier New', monospace" font-size="10" fill="#4A5568" letter-spacing="1.5">DISABLED</text>
+  <!-- Button disabled -->
+  <rect x="200" y="405" width="148" height="40" rx="8" fill="#1A2D4A"/>
+  <text x="274" y="430" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#4A5568" text-anchor="middle" font-weight="500">操作按钮</text>
+  <!-- Not-allowed indicator -->
+  <g transform="translate(368, 425)">
+    <circle r="7" fill="none" stroke="#4A5568" stroke-width="1.2"/>
+    <line x1="-4" y1="-4" x2="4" y2="4" stroke="#4A5568" stroke-width="1.2"/>
+  </g>
+  <!-- CSS annotation -->
+  <text x="876" y="418" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">bg: #1A2D4A | color: #4A5568</text>
+  <text x="876" y="432" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">cursor: not-allowed</text>
+
+  <!-- Footer -->
+  <line x1="40" y1="470" x2="860" y2="470" stroke="#1E3A5F" stroke-width="0.5"/>
+  <text x="450" y="490" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#4A5568" text-anchor="middle" letter-spacing="1">PRIMARY BUTTON — INTERACTIVE STATES</text>
+</svg>

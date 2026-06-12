@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+
+  <!-- Background -->
+  <rect width="900" height="500" fill="#0A1628"/>
+
+  <!-- ============ TITLE ============ -->
+  <text x="45" y="30" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700">Elevation System / &#x9634;&#x5F71;&#x5C42;&#x7EA7;&#x7CFB;&#x7EDF;</text>
+  <line x1="45" y1="38" x2="380" y2="38" stroke="#00D4AA" stroke-width="2" opacity="0.4"/>
+
+  <!-- Subtitle -->
+  <text x="45" y="56" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="10">Shadow depth and z-index hierarchy for layered UI components</text>
+
+  <!-- ============ Z-INDEX ARROW (LEFT SIDE) ============ -->
+  <!-- Arrow shaft -->
+  <line x1="22" y1="280" x2="22" y2="100" stroke="#2D3748" stroke-width="1.5"/>
+  <!-- Arrowhead -->
+  <polygon points="17,105 22,88 27,105" fill="#2D3748"/>
+  <!-- Arrow label -->
+  <text x="22" y="76" fill="#6B7B8D" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" text-anchor="middle">z-index</text>
+
+  <!-- Tick marks at each card center (card center y = 90+100 = 190) -->
+  <line x1="17" y1="190" x2="22" y2="190" stroke="#2D3748" stroke-width="1"/>
+  <line x1="17" y1="190" x2="22" y2="190" stroke="#2D3748" stroke-width="1"/>
+
+  <!-- Small dots along arrow for each elevation level -->
+  <circle cx="22" cy="270" r="2.5" fill="#2D3748"/>
+  <circle cx="22" cy="232" r="2.5" fill="#2D3748"/>
+  <circle cx="22" cy="195" r="2.5" fill="#3D5068"/>
+  <circle cx="22" cy="157" r="2.5" fill="#4A5F78"/>
+  <circle cx="22" cy="120" r="2.5" fill="#6B7B8D"/>
+
+  <!-- ============ ELEVATION CARDS ============ -->
+
+  <!-- ===== Level 0: Flat ===== -->
+  <!-- Card body (no shadow) -->
+  <rect x="45" y="90" width="150" height="200" rx="12" fill="#1A2D4A" stroke="#1E3A5F" stroke-width="1"/>
+  <!-- Card interior decoration -->
+  <rect x="57" y="104" width="126" height="6" rx="3" fill="#1E3A5F"/>
+  <rect x="57" y="116" width="126" height="60" rx="6" fill="#0F1D30"/>
+  <rect x="57" y="184" width="80" height="4" rx="2" fill="#1E3A5F"/>
+  <rect x="57" y="193" width="100" height="3" rx="1.5" fill="#152238"/>
+  <rect x="57" y="200" width="65" height="3" rx="1.5" fill="#152238"/>
+  <!-- Level badge -->
+  <rect x="57" y="214" width="36" height="20" rx="4" fill="#0F1D30"/>
+  <text x="75" y="228" fill="#6B7B8D" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">E0</text>
+  <text x="100" y="228" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8">Flat</text>
+  <!-- Flat indicator -->
+  <text x="120" y="270" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">No Shadow</text>
+  <!-- Labels below -->
+  <text x="120" y="306" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" text-anchor="middle">Flat / &#x5E73;&#x9762;</text>
+  <text x="120" y="322" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">&#x5E95;&#x90E8;&#x88C5;&#x9970;&#x3001;&#x5185;&#x5D4C;&#x5143;&#x7D20;</text>
+  <text x="120" y="340" fill="#3D5068" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">none</text>
+
+  <!-- ===== Level 1: Low ===== -->
+  <!-- Shadow: 0 1px 3px rgba(0,0,0,0.2) -->
+  <rect x="214" y="95" width="150" height="200" rx="12" fill="#000000" opacity="0.2"/>
+  <rect x="213" y="93" width="150" height="200" rx="12" fill="#000000" opacity="0.08"/>
+  <!-- Card body -->
+  <rect x="210" y="90" width="150" height="200" rx="12" fill="#1A2D4A" stroke="#253D57" stroke-width="0.5"/>
+  <!-- Card interior decoration -->
+  <rect x="222" y="104" width="126" height="6" rx="3" fill="#1E3A5F"/>
+  <rect x="222" y="116" width="126" height="60" rx="6" fill="#0F1D30"/>
+  <rect x="222" y="184" width="80" height="4" rx="2" fill="#1E3A5F"/>
+  <rect x="222" y="193" width="100" height="3" rx="1.5" fill="#152238"/>
+  <rect x="222" y="200" width="65" height="3" rx="1.5" fill="#152238"/>
+  <!-- Level badge -->
+  <rect x="222" y="214" width="36" height="20" rx="4" fill="#0F1D30"/>
+  <text x="240" y="228" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">E1</text>
+  <text x="265" y="228" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8">Low</text>
+  <!-- Labels below -->
+  <text x="285" y="306" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" text-anchor="middle">Low / &#x4F4E;&#x5C42;</text>
+  <text x="285" y="322" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">&#x8868;&#x683C;&#x884C;&#x3001;&#x5217;&#x8868;&#x9879;</text>
+  <text x="285" y="340" fill="#3D5068" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" text-anchor="middle">0 1px 3px</text>
+  <text x="285" y="351" fill="#3D5068" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle">rgba(0,0,0,0.2)</text>
+
+  <!-- ===== Level 2: Medium ===== -->
+  <!-- Shadow: 0 4px 12px rgba(0,0,0,0.25) -->
+  <rect x="380" y="100" width="150" height="200" rx="12" fill="#000000" opacity="0.25"/>
+  <rect x="378" y="96" width="150" height="200" rx="12" fill="#000000" opacity="0.1"/>
+  <!-- Card body -->
+  <rect x="375" y="90" width="150" height="200" rx="12" fill="#1A2D4A" stroke="#253D57" stroke-width="0.5"/>
+  <!-- Card interior decoration -->
+  <rect x="387" y="104" width="126" height="6" rx="3" fill="#1E3A5F"/>
+  <rect x="387" y="116" width="126" height="60" rx="6" fill="#0F1D30"/>
+  <rect x="387" y="184" width="80" height="4" rx="2" fill="#1E3A5F"/>
+  <rect x="387" y="193" width="100" height="3" rx="1.5" fill="#152238"/>
+  <rect x="387" y="200" width="65" height="3" rx="1.5" fill="#152238"/>
+  <!-- Level badge -->
+  <rect x="387" y="214" width="36" height="20" rx="4" fill="#0F1D30"/>
+  <text x="405" y="228" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">E2</text>
+  <text x="430" y="228" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8">Medium</text>
+  <!-- Labels below -->
+  <text x="450" y="306" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" text-anchor="middle">Medium / &#x4E2D;&#x5C42;</text>
+  <text x="450" y="322" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">&#x5361;&#x7247;&#x3001;&#x9762;&#x677F;</text>
+  <text x="450" y="340" fill="#3D5068" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" text-anchor="middle">0 4px 12px</text>
+  <text x="450" y="351" fill="#3D5068" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle">rgba(0,0,0,0.25)</text>
+
+  <!-- ===== Level 3: High ===== -->
+  <!-- Shadow: 0 8px 24px rgba(0,0,0,0.3) -->
+  <rect x="546" y="108" width="150" height="200" rx="12" fill="#000000" opacity="0.3"/>
+  <rect x="543" y="101" width="150" height="200" rx="12" fill="#000000" opacity="0.12"/>
+  <!-- Card body -->
+  <rect x="540" y="90" width="150" height="200" rx="12" fill="#1A2D4A" stroke="#253D57" stroke-width="0.5"/>
+  <!-- Card interior decoration -->
+  <rect x="552" y="104" width="126" height="6" rx="3" fill="#1E3A5F"/>
+  <rect x="552" y="116" width="126" height="60" rx="6" fill="#0F1D30"/>
+  <rect x="552" y="184" width="80" height="4" rx="2" fill="#1E3A5F"/>
+  <rect x="552" y="193" width="100" height="3" rx="1.5" fill="#152238"/>
+  <rect x="552" y="200" width="65" height="3" rx="1.5" fill="#152238"/>
+  <!-- Level badge -->
+  <rect x="552" y="214" width="36" height="20" rx="4" fill="#0F1D30"/>
+  <text x="570" y="228" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">E3</text>
+  <text x="595" y="228" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8">High</text>
+  <!-- Labels below -->
+  <text x="615" y="306" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" text-anchor="middle">High / &#x9AD8;&#x5C42;</text>
+  <text x="615" y="322" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">&#x4E0B;&#x62C9;&#x83DC;&#x5355;&#x3001;&#x5F39;&#x51FA;&#x9762;&#x677F;</text>
+  <text x="615" y="340" fill="#3D5068" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" text-anchor="middle">0 8px 24px</text>
+  <text x="615" y="351" fill="#3D5068" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle">rgba(0,0,0,0.3)</text>
+
+  <!-- ===== Level 4: Highest ===== -->
+  <!-- Shadow: 0 16px 48px rgba(0,0,0,0.4) -->
+  <rect x="712" y="120" width="150" height="200" rx="12" fill="#000000" opacity="0.4"/>
+  <rect x="708" y="108" width="150" height="200" rx="12" fill="#000000" opacity="0.15"/>
+  <rect x="706" y="100" width="150" height="200" rx="12" fill="#000000" opacity="0.06"/>
+  <!-- Card body -->
+  <rect x="705" y="90" width="150" height="200" rx="12" fill="#1A2D4A" stroke="#253D57" stroke-width="0.5"/>
+  <!-- Card interior decoration -->
+  <rect x="717" y="104" width="126" height="6" rx="3" fill="#1E3A5F"/>
+  <rect x="717" y="116" width="126" height="60" rx="6" fill="#0F1D30"/>
+  <rect x="717" y="184" width="80" height="4" rx="2" fill="#1E3A5F"/>
+  <rect x="717" y="193" width="100" height="3" rx="1.5" fill="#152238"/>
+  <rect x="717" y="200" width="65" height="3" rx="1.5" fill="#152238"/>
+  <!-- Level badge -->
+  <rect x="717" y="214" width="36" height="20" rx="4" fill="#0F1D30"/>
+  <text x="735" y="228" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">E4</text>
+  <text x="760" y="228" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8">Highest</text>
+  <!-- Labels below -->
+  <text x="780" y="306" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" text-anchor="middle">Highest / &#x6700;&#x9AD8;&#x5C42;</text>
+  <text x="780" y="322" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">&#x6A21;&#x6001;&#x5F39;&#x7A97;&#x3001;&#x901A;&#x77E5;</text>
+  <text x="780" y="340" fill="#3D5068" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" text-anchor="middle">0 16px 48px</text>
+  <text x="780" y="351" fill="#3D5068" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle">rgba(0,0,0,0.4)</text>
+
+  <!-- ============ CONNECTING DASHED LINES (arrow to cards) ============ -->
+  <line x1="27" y1="270" x2="45" y2="270" stroke="#2D3748" stroke-width="0.5" stroke-dasharray="2 2"/>
+  <line x1="27" y1="232" x2="210" y2="270" stroke="#2D3748" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.5"/>
+  <line x1="27" y1="195" x2="375" y2="270" stroke="#2D3748" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.4"/>
+  <line x1="27" y1="157" x2="540" y2="270" stroke="#2D3748" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.3"/>
+  <line x1="27" y1="120" x2="705" y2="270" stroke="#2D3748" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.2"/>
+
+  <!-- ============ DIVIDER ============ -->
+  <line x1="45" y1="375" x2="855" y2="375" stroke="#1E3A5F" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- ============ Z-INDEX SCALE SECTION ============ -->
+  <text x="45" y="398" fill="#6B7B8D" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="600" letter-spacing="1.5">Z-INDEX SCALE / Z&#x8F74;&#x5C42;&#x7EA7;</text>
+
+  <!-- z-0: 0 (base) -->
+  <rect x="48" y="412" width="124" height="38" rx="6" fill="#0F1D30" stroke="#1E3A5F" stroke-width="0.75"/>
+  <text x="110" y="428" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" text-anchor="middle">z-0 : 0</text>
+  <text x="110" y="443" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">base</text>
+
+  <!-- z-1: 10 (dropdowns) -->
+  <rect x="180" y="412" width="124" height="38" rx="6" fill="#0F1D30" stroke="#1E3A5F" stroke-width="0.75"/>
+  <text x="242" y="428" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" text-anchor="middle">z-1 : 10</text>
+  <text x="242" y="443" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">dropdowns</text>
+
+  <!-- z-2: 20 (modals) -->
+  <rect x="312" y="412" width="124" height="38" rx="6" fill="#0F1D30" stroke="#1E3A5F" stroke-width="0.75"/>
+  <text x="374" y="428" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" text-anchor="middle">z-2 : 20</text>
+  <text x="374" y="443" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">modals</text>
+
+  <!-- z-3: 30 (tooltips) -->
+  <rect x="444" y="412" width="124" height="38" rx="6" fill="#0F1D30" stroke="#1E3A5F" stroke-width="0.75"/>
+  <text x="506" y="428" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" text-anchor="middle">z-3 : 30</text>
+  <text x="506" y="443" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">tooltips</text>
+
+  <!-- z-4: 40 (notifications) -->
+  <rect x="576" y="412" width="124" height="38" rx="6" fill="#0F1D30" stroke="#1E3A5F" stroke-width="0.75"/>
+  <text x="638" y="428" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" text-anchor="middle">z-4 : 40</text>
+  <text x="638" y="443" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">notifications</text>
+
+  <!-- z-5: 50 (overlay/backdrop) -->
+  <rect x="708" y="412" width="124" height="38" rx="6" fill="#0F1D30" stroke="#1E3A5F" stroke-width="0.75"/>
+  <text x="770" y="428" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" text-anchor="middle">z-5 : 50</text>
+  <text x="770" y="443" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">overlay / backdrop</text>
+
+  <!-- Z-index scale connecting line -->
+  <line x1="110" y1="456" x2="770" y2="456" stroke="#1E3A5F" stroke-width="1"/>
+  <!-- Tick marks on the line -->
+  <line x1="110" y1="453" x2="110" y2="459" stroke="#2D3748" stroke-width="1"/>
+  <line x1="242" y1="453" x2="242" y2="459" stroke="#2D3748" stroke-width="1"/>
+  <line x1="374" y1="453" x2="374" y2="459" stroke="#2D3748" stroke-width="1"/>
+  <line x1="506" y1="453" x2="506" y2="459" stroke="#2D3748" stroke-width="1"/>
+  <line x1="638" y1="453" x2="638" y2="459" stroke="#2D3748" stroke-width="1"/>
+  <line x1="770" y1="453" x2="770" y2="459" stroke="#2D3748" stroke-width="1"/>
+  <!-- Gradient arrow at end -->
+  <polygon points="767,456 775,453 775,459" fill="#2D3748"/>
+
+  <!-- Scale annotation -->
+  <text x="440" y="476" fill="#2D3748" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">Increasing z-index &#x2192; Higher stacking context</text>
+
+</svg>

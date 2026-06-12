@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono&amp;family=Noto+Sans+SC:wght@400;600;700&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="#060E1A"/>
+
+  <!-- Title -->
+  <text x="80" y="52" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#4A5568" letter-spacing="3" text-transform="uppercase">TYPOGRAPHY SPECIMEN</text>
+  <text x="1840" y="52" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end" letter-spacing="1">PORTFOLIO DESIGN SYSTEM v1.0</text>
+  <line x1="80" y1="68" x2="1840" y2="68" stroke="#1E3A5F" stroke-width="1"/>
+
+  <!-- Row 1: H1 Display -->
+  <!-- Token label -->
+  <text x="80" y="118" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#4A5568" letter-spacing="2" text-transform="uppercase">TEXT-DISPLAY-LG</text>
+  <!-- Sample text -->
+  <text x="320" y="126" font-family="'Press Start 2P', monospace" font-size="48" fill="#FFFFFF">Portfolio</text>
+  <!-- Meta info -->
+  <text x="1840" y="110" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">Press Start 2P</text>
+  <text x="1840" y="126" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">48px / Regular / LH 1.2</text>
+  <text x="1840" y="142" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#00D4AA" text-anchor="end" letter-spacing="1">H1 DISPLAY</text>
+  <!-- Divider -->
+  <line x1="80" y1="168" x2="1840" y2="168" stroke="#1E3A5F" stroke-width="1"/>
+
+  <!-- Row 2: H2 Section -->
+  <text x="80" y="210" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#4A5568" letter-spacing="2" text-transform="uppercase">TEXT-DISPLAY-MD</text>
+  <text x="320" y="218" font-family="'Press Start 2P', monospace" font-size="24" fill="#FFFFFF">Design System</text>
+  <text x="1840" y="204" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">Press Start 2P</text>
+  <text x="1840" y="220" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">24px / Regular / LH 1.3</text>
+  <text x="1840" y="236" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#00D4AA" text-anchor="end" letter-spacing="1">H2 SECTION</text>
+  <line x1="80" y1="258" x2="1840" y2="258" stroke="#1E3A5F" stroke-width="1"/>
+
+  <!-- Row 3: H3 Page Title -->
+  <text x="80" y="298" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#4A5568" letter-spacing="2" text-transform="uppercase">TEXT-DISPLAY-SM</text>
+  <text x="320" y="306" font-family="'Press Start 2P', monospace" font-size="16" fill="#FFFFFF">Design for Impact</text>
+  <text x="1840" y="292" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">Press Start 2P</text>
+  <text x="1840" y="308" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">16px / Regular / LH 1.4</text>
+  <text x="1840" y="324" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#00D4AA" text-anchor="end" letter-spacing="1">H3 PAGE TITLE</text>
+  <line x1="80" y1="348" x2="1840" y2="348" stroke="#1E3A5F" stroke-width="1"/>
+
+  <!-- Row 4: H4 Card Title -->
+  <text x="80" y="390" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#4A5568" letter-spacing="2" text-transform="uppercase">TEXT-HEADING-LG</text>
+  <text x="320" y="398" font-family="'Inter', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">&#x9879;&#x76EE;&#x6982;&#x8FF0; Project Overview</text>
+  <text x="1840" y="384" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">Inter, Noto Sans SC</text>
+  <text x="1840" y="400" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">20px / Bold (700) / LH 1.4</text>
+  <text x="1840" y="416" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#00D4AA" text-anchor="end" letter-spacing="1">H4 CARD TITLE</text>
+  <line x1="80" y1="438" x2="1840" y2="438" stroke="#1E3A5F" stroke-width="1"/>
+
+  <!-- Row 5: H5 Subtitle -->
+  <text x="80" y="478" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#4A5568" letter-spacing="2" text-transform="uppercase">TEXT-HEADING-SM</text>
+  <text x="320" y="486" font-family="'Inter', 'Noto Sans SC', sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">&#x8BBE;&#x8BA1;&#x9A71;&#x52A8; &#xB7; &#x4F53;&#x9A8C;&#x521B;&#x65B0;</text>
+  <text x="1840" y="472" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">Inter, Noto Sans SC</text>
+  <text x="1840" y="488" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">16px / Semibold (600) / LH 1.5</text>
+  <text x="1840" y="504" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#00D4AA" text-anchor="end" letter-spacing="1">H5 SUBTITLE</text>
+  <line x1="80" y1="528" x2="1840" y2="528" stroke="#1E3A5F" stroke-width="1"/>
+
+  <!-- Row 6: Body -->
+  <text x="80" y="568" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#4A5568" letter-spacing="2" text-transform="uppercase">TEXT-BODY</text>
+  <text x="320" y="576" font-family="'Inter', 'Noto Sans SC', sans-serif" font-size="14" font-weight="400" fill="#FFFFFF">&#x8BBE;&#x8BA1;&#x9A71;&#x52A8;&#x578B;&#x4EA7;&#x54C1;&#xFF0C;&#x8BA9;&#x8BBE;&#x8BA1;&#x66F4;&#x6709;&#x529B;&#x91CF;</text>
+  <text x="1840" y="562" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">Inter, Noto Sans SC</text>
+  <text x="1840" y="578" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">14px / Regular (400) / LH 1.6</text>
+  <text x="1840" y="594" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#00D4AA" text-anchor="end" letter-spacing="1">BODY</text>
+  <line x1="80" y1="618" x2="1840" y2="618" stroke="#1E3A5F" stroke-width="1"/>
+
+  <!-- Row 7: Caption -->
+  <text x="80" y="658" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#4A5568" letter-spacing="2" text-transform="uppercase">TEXT-CAPTION</text>
+  <text x="320" y="666" font-family="'Inter', 'Noto Sans SC', sans-serif" font-size="12" font-weight="400" fill="#8892B0">&gt; &#x8BBE;&#x8BA1;&#x9A71;&#x52A8; &#xB7; &#x4F53;&#x9A8C;&#x521B;&#x65B0; &#xB7; &#x6570;&#x636E;&#x6D1E;&#x5BDF; &#xB7; &#x667A;&#x80FD;&#x751F;&#x6210;</text>
+  <text x="1840" y="652" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">Inter, Noto Sans SC</text>
+  <text x="1840" y="668" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">12px / Regular (400) / LH 1.5</text>
+  <text x="1840" y="684" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#00D4AA" text-anchor="end" letter-spacing="1">CAPTION</text>
+  <line x1="80" y1="708" x2="1840" y2="708" stroke="#1E3A5F" stroke-width="1"/>
+
+  <!-- Row 8: Code -->
+  <text x="80" y="748" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#4A5568" letter-spacing="2" text-transform="uppercase">TEXT-CODE</text>
+  <text x="320" y="756" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="400" fill="#00D4AA">const design = new Portfolio();</text>
+  <text x="1840" y="742" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">JetBrains Mono</text>
+  <text x="1840" y="758" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">12px / Regular (400) / LH 1.6</text>
+  <text x="1840" y="774" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#00D4AA" text-anchor="end" letter-spacing="1">CODE</text>
+  <line x1="80" y1="798" x2="1840" y2="798" stroke="#1E3A5F" stroke-width="1"/>
+
+  <!-- Row 9: Label -->
+  <text x="80" y="838" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#4A5568" letter-spacing="2" text-transform="uppercase">TEXT-LABEL</text>
+  <text x="320" y="846" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#8892B0" letter-spacing="2" text-transform="uppercase">SKILLS / OVERVIEW</text>
+  <text x="1840" y="832" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">Inter</text>
+  <text x="1840" y="848" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#4A5568" text-anchor="end">10px / Semibold (600) / LH 1.4</text>
+  <text x="1840" y="864" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#00D4AA" text-anchor="end" letter-spacing="1">LABEL / UPPERCASE / LS 2px</text>
+  <line x1="80" y1="888" x2="1840" y2="888" stroke="#1E3A5F" stroke-width="1"/>
+
+  <!-- Footer -->
+  <text x="80" y="920" font-family="'Inter', sans-serif" font-size="10" font-weight="400" fill="#4A5568" letter-spacing="1">9 TYPE STYLES</text>
+  <text x="240" y="920" font-family="'Inter', sans-serif" font-size="10" font-weight="400" fill="#1E3A5F">|</text>
+  <text x="260" y="920" font-family="'Inter', sans-serif" font-size="10" font-weight="400" fill="#4A5568" letter-spacing="1">3 DISPLAY + 2 HEADING + 2 BODY + 1 CODE + 1 LABEL</text>
+  <text x="1840" y="920" font-family="'Inter', sans-serif" font-size="10" font-weight="400" fill="#4A5568" text-anchor="end" letter-spacing="1">TOKENS: text-display-* / text-heading-* / text-body / text-caption / text-code / text-label</text>
+
+  <!-- Decorative accent line at top -->
+  <rect x="0" y="0" width="1920" height="3" fill="#00D4AA" opacity="0.6"/>
+
+  <!-- Left column guide line -->
+  <line x1="300" y1="68" x2="300" y2="888" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="2,6" opacity="0.4"/>
+
+  <!-- Right meta area guide line -->
+  <line x1="1580" y1="68" x2="1580" y2="888" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="2,6" opacity="0.4"/>
+</svg>

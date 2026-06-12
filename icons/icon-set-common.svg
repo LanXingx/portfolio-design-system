@@ -1,0 +1,361 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <!-- Background -->
+  <rect width="900" height="600" fill="#0A1628"/>
+
+  <!-- Title -->
+  <text x="40" y="28" fill="#FFFFFF" font-family="'SF Mono', 'Fira Code', Consolas, monospace" font-size="14" font-weight="600">Common Icons / 常用图标集</text>
+  <line x1="40" y1="40" x2="860" y2="40" stroke="#1E2D3D" stroke-width="1"/>
+  <text x="40" y="56" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="9">30 icons · 24px · stroke 1.5px · round cap/join · #FFFFFF</text>
+
+  <!-- ==================== ICON GRID ==================== -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- ===== ROW 1: NAVIGATION ===== -->
+    <text x="16" y="108" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="10" stroke="none" font-weight="500" letter-spacing="1">NAVIGATION</text>
+
+    <!-- home -->
+    <g transform="translate(134, 82)">
+      <path d="M3 12 L12 3 L21 12 M5 10 V20 H19 V10"/>
+      <path d="M9 20 V14 H15 V20"/>
+    </g>
+    <!-- search -->
+    <g transform="translate(210, 82)">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="M16 16 L21 21"/>
+    </g>
+    <!-- menu -->
+    <g transform="translate(286, 82)">
+      <path d="M4 6 H20 M4 12 H20 M4 18 H20"/>
+    </g>
+    <!-- chevron-right -->
+    <g transform="translate(362, 82)">
+      <path d="M9 6 L15 12 L9 18"/>
+    </g>
+    <!-- chevron-down -->
+    <g transform="translate(438, 82)">
+      <path d="M6 9 L12 15 L18 9"/>
+    </g>
+    <!-- arrow-right -->
+    <g transform="translate(514, 82)">
+      <path d="M5 12 H19 M13 6 L19 12 L13 18"/>
+    </g>
+
+    <!-- ===== ROW 2: ACTIONS ===== -->
+    <text x="16" y="184" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="10" stroke="none" font-weight="500" letter-spacing="1">ACTIONS</text>
+
+    <!-- plus -->
+    <g transform="translate(134, 158)">
+      <path d="M12 5 V19 M5 12 H19"/>
+    </g>
+    <!-- edit -->
+    <g transform="translate(210, 158)">
+      <path d="M17 3 L21 7 L7 21 H3 V17 Z"/>
+      <path d="M15 5 L19 9"/>
+    </g>
+    <!-- trash -->
+    <g transform="translate(286, 158)">
+      <path d="M3 6 H21"/>
+      <path d="M8 6 V4 H16 V6"/>
+      <path d="M5 6 L6 21 H18 L19 6"/>
+      <path d="M10 10 V17 M14 10 V17"/>
+    </g>
+    <!-- download -->
+    <g transform="translate(362, 158)">
+      <path d="M12 3 V16"/>
+      <path d="M7 11 L12 16 L17 11"/>
+      <path d="M3 19 V21 H21 V19"/>
+    </g>
+    <!-- upload -->
+    <g transform="translate(438, 158)">
+      <path d="M12 17 V4"/>
+      <path d="M7 9 L12 4 L17 9"/>
+      <path d="M3 19 V21 H21 V19"/>
+    </g>
+    <!-- copy -->
+    <g transform="translate(514, 158)">
+      <rect x="8" y="8" width="13" height="13" rx="2"/>
+      <path d="M5 16 H4 C2.9 16 2 15.1 2 14 V4 C2 2.9 2.9 2 4 2 H14 C15.1 2 16 2.9 16 4 V5"/>
+    </g>
+
+    <!-- ===== ROW 3: STATUS ===== -->
+    <text x="16" y="260" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="10" stroke="none" font-weight="500" letter-spacing="1">STATUS</text>
+
+    <!-- check-circle -->
+    <g transform="translate(134, 234)">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M8 12 L11 15 L16 9"/>
+    </g>
+    <!-- x-circle -->
+    <g transform="translate(210, 234)">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M9 9 L15 15 M15 9 L9 15"/>
+    </g>
+    <!-- alert-triangle -->
+    <g transform="translate(286, 234)">
+      <path d="M12 3 L22 20 H2 Z"/>
+      <path d="M12 10 V14"/>
+    </g>
+    <!-- info-circle -->
+    <g transform="translate(362, 234)">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11 V16"/>
+    </g>
+    <!-- clock -->
+    <g transform="translate(438, 234)">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7 V12 L16 14"/>
+    </g>
+    <!-- refresh -->
+    <g transform="translate(514, 234)">
+      <path d="M4 12 A8 8 0 1 1 8 5"/>
+      <path d="M4 4 V8 H8"/>
+    </g>
+
+    <!-- ===== ROW 4: DATA ===== -->
+    <text x="16" y="336" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="10" stroke="none" font-weight="500" letter-spacing="1">DATA</text>
+
+    <!-- bar-chart -->
+    <g transform="translate(134, 310)">
+      <path d="M4 20 V12 M9 20 V7 M14 20 V15 M19 20 V10"/>
+      <path d="M2 20 H22"/>
+    </g>
+    <!-- pie-chart -->
+    <g transform="translate(210, 310)">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 3 V12 H21"/>
+    </g>
+    <!-- trending-up -->
+    <g transform="translate(286, 310)">
+      <path d="M3 18 L9 12 L13 16 L21 6"/>
+      <path d="M16 6 H21 V11"/>
+    </g>
+    <!-- filter -->
+    <g transform="translate(362, 310)">
+      <path d="M2 4 H22 L14 12 V20 L10 22 V12 Z"/>
+    </g>
+    <!-- sort -->
+    <g transform="translate(438, 310)">
+      <path d="M4 6 H20 M4 12 H15 M4 18 H10"/>
+    </g>
+    <!-- columns -->
+    <g transform="translate(514, 310)">
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <path d="M12 3 V21"/>
+    </g>
+
+    <!-- ===== ROW 5: INTERFACE ===== -->
+    <text x="16" y="412" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="10" stroke="none" font-weight="500" letter-spacing="1">INTERFACE</text>
+
+    <!-- settings -->
+    <g transform="translate(134, 386)">
+      <circle cx="12" cy="12" r="3"/>
+      <circle cx="12" cy="12" r="7"/>
+      <path d="M12 2 V5 M12 19 V22 M2 12 H5 M19 12 H22 M4.9 4.9 L7 7 M17 17 L19.1 19.1 M4.9 19.1 L7 17 M17 7 L19.1 4.9"/>
+    </g>
+    <!-- user -->
+    <g transform="translate(210, 386)">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M20 21 C20 16.6 16.4 13 12 13 C7.6 13 4 16.6 4 21"/>
+    </g>
+    <!-- bell -->
+    <g transform="translate(286, 386)">
+      <path d="M5 18 L4 20 H20 L19 18 C19 18 18 14 18 10 C18 5 15 3 12 3 C9 3 6 5 6 10 C6 14 5 18 5 18 Z"/>
+      <path d="M10 21 C10 22.1 10.9 23 12 23 C13.1 23 14 22.1 14 21"/>
+    </g>
+    <!-- mail -->
+    <g transform="translate(362, 386)">
+      <rect x="2" y="4" width="20" height="16" rx="2"/>
+      <path d="M2 6 L12 13 L22 6"/>
+    </g>
+    <!-- calendar -->
+    <g transform="translate(438, 386)">
+      <rect x="3" y="4" width="18" height="18" rx="2"/>
+      <path d="M3 10 H21"/>
+      <path d="M8 2 V6 M16 2 V6"/>
+    </g>
+    <!-- bookmark -->
+    <g transform="translate(514, 386)">
+      <path d="M5 3 H19 V21 L12 16 L5 21 Z"/>
+    </g>
+
+    <!-- ===== ROW 6: LAYOUT ===== -->
+    <text x="16" y="488" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="10" stroke="none" font-weight="500" letter-spacing="1">LAYOUT</text>
+
+    <!-- grid -->
+    <g transform="translate(134, 462)">
+      <rect x="3" y="3" width="7" height="7" rx="1"/>
+      <rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/>
+      <rect x="14" y="14" width="7" height="7" rx="1"/>
+    </g>
+    <!-- list -->
+    <g transform="translate(210, 462)">
+      <path d="M9 6 H21 M9 12 H21 M9 18 H21"/>
+      <circle cx="5" cy="6" r="1" fill="#FFFFFF" stroke="none"/>
+      <circle cx="5" cy="12" r="1" fill="#FFFFFF" stroke="none"/>
+      <circle cx="5" cy="18" r="1" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <!-- sidebar -->
+    <g transform="translate(286, 462)">
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <path d="M10 3 V21"/>
+    </g>
+    <!-- maximize -->
+    <g transform="translate(362, 462)">
+      <path d="M4 14 V20 H10 M20 10 V4 H14"/>
+      <path d="M14 10 L20 4 M4 20 L10 14"/>
+    </g>
+    <!-- link -->
+    <g transform="translate(438, 462)">
+      <path d="M10 14 A4 4 0 0 1 10 10 L13 7 A4 4 0 0 1 19 13 L17 15"/>
+      <path d="M14 10 A4 4 0 0 1 14 14 L11 17 A4 4 0 0 1 5 11 L7 9"/>
+    </g>
+    <!-- minimize -->
+    <g transform="translate(514, 462)">
+      <path d="M4 14 V20 H10 M20 10 V4 H14"/>
+    </g>
+
+  </g>
+
+  <!-- ==================== ICON NAME LABELS ==================== -->
+  <g fill="#8892B0" font-family="'SF Mono', Consolas, monospace" font-size="9" text-anchor="middle">
+    <!-- Row 1 -->
+    <text x="146" y="124">home</text>
+    <text x="222" y="124">search</text>
+    <text x="298" y="124">menu</text>
+    <text x="374" y="124">chevron-right</text>
+    <text x="450" y="124">chevron-down</text>
+    <text x="526" y="124">arrow-right</text>
+    <!-- Row 2 -->
+    <text x="146" y="200">plus</text>
+    <text x="222" y="200">edit</text>
+    <text x="298" y="200">trash</text>
+    <text x="374" y="200">download</text>
+    <text x="450" y="200">upload</text>
+    <text x="526" y="200">copy</text>
+    <!-- Row 3 -->
+    <text x="146" y="276">check-circle</text>
+    <text x="222" y="276">x-circle</text>
+    <text x="298" y="276">alert-triangle</text>
+    <text x="374" y="276">info-circle</text>
+    <text x="450" y="276">clock</text>
+    <text x="526" y="276">refresh</text>
+    <!-- Row 4 -->
+    <text x="146" y="352">bar-chart</text>
+    <text x="222" y="352">pie-chart</text>
+    <text x="298" y="352">trending-up</text>
+    <text x="374" y="352">filter</text>
+    <text x="450" y="352">sort</text>
+    <text x="526" y="352">columns</text>
+    <!-- Row 5 -->
+    <text x="146" y="428">settings</text>
+    <text x="222" y="428">user</text>
+    <text x="298" y="428">bell</text>
+    <text x="374" y="428">mail</text>
+    <text x="450" y="428">calendar</text>
+    <text x="526" y="428">bookmark</text>
+    <!-- Row 6 -->
+    <text x="146" y="504">grid</text>
+    <text x="222" y="504">list</text>
+    <text x="298" y="504">sidebar</text>
+    <text x="374" y="504">maximize</text>
+    <text x="450" y="504">link</text>
+    <text x="526" y="504">minimize</text>
+  </g>
+
+  <!-- ==================== CELL OUTLINES ==================== -->
+  <g fill="none" stroke="#152238" stroke-width="0.5" opacity="0.3">
+    <!-- Row 1 -->
+    <rect x="108" y="68" width="76" height="64" rx="4"/>
+    <rect x="184" y="68" width="76" height="64" rx="4"/>
+    <rect x="260" y="68" width="76" height="64" rx="4"/>
+    <rect x="336" y="68" width="76" height="64" rx="4"/>
+    <rect x="412" y="68" width="76" height="64" rx="4"/>
+    <rect x="488" y="68" width="76" height="64" rx="4"/>
+    <!-- Row 2 -->
+    <rect x="108" y="144" width="76" height="64" rx="4"/>
+    <rect x="184" y="144" width="76" height="64" rx="4"/>
+    <rect x="260" y="144" width="76" height="64" rx="4"/>
+    <rect x="336" y="144" width="76" height="64" rx="4"/>
+    <rect x="412" y="144" width="76" height="64" rx="4"/>
+    <rect x="488" y="144" width="76" height="64" rx="4"/>
+    <!-- Row 3 -->
+    <rect x="108" y="220" width="76" height="64" rx="4"/>
+    <rect x="184" y="220" width="76" height="64" rx="4"/>
+    <rect x="260" y="220" width="76" height="64" rx="4"/>
+    <rect x="336" y="220" width="76" height="64" rx="4"/>
+    <rect x="412" y="220" width="76" height="64" rx="4"/>
+    <rect x="488" y="220" width="76" height="64" rx="4"/>
+    <!-- Row 4 -->
+    <rect x="108" y="296" width="76" height="64" rx="4"/>
+    <rect x="184" y="296" width="76" height="64" rx="4"/>
+    <rect x="260" y="296" width="76" height="64" rx="4"/>
+    <rect x="336" y="296" width="76" height="64" rx="4"/>
+    <rect x="412" y="296" width="76" height="64" rx="4"/>
+    <rect x="488" y="296" width="76" height="64" rx="4"/>
+    <!-- Row 5 -->
+    <rect x="108" y="372" width="76" height="64" rx="4"/>
+    <rect x="184" y="372" width="76" height="64" rx="4"/>
+    <rect x="260" y="372" width="76" height="64" rx="4"/>
+    <rect x="336" y="372" width="76" height="64" rx="4"/>
+    <rect x="412" y="372" width="76" height="64" rx="4"/>
+    <rect x="488" y="372" width="76" height="64" rx="4"/>
+    <!-- Row 6 -->
+    <rect x="108" y="448" width="76" height="64" rx="4"/>
+    <rect x="184" y="448" width="76" height="64" rx="4"/>
+    <rect x="260" y="448" width="76" height="64" rx="4"/>
+    <rect x="336" y="448" width="76" height="64" rx="4"/>
+    <rect x="412" y="448" width="76" height="64" rx="4"/>
+    <rect x="488" y="448" width="76" height="64" rx="4"/>
+  </g>
+
+  <!-- ==================== RIGHT PANEL: SPECS ==================== -->
+  <rect x="590" y="68" width="290" height="210" rx="6" fill="#0D1F35" stroke="#1E3048" stroke-width="1"/>
+  <text x="610" y="92" fill="#FFFFFF" font-family="'SF Mono', Consolas, monospace" font-size="11" font-weight="600">Icon Specifications</text>
+  <line x1="610" y1="102" x2="860" y2="102" stroke="#1E3048" stroke-width="1"/>
+  <g fill="#8892B0" font-family="'SF Mono', Consolas, monospace" font-size="9">
+    <text x="610" y="120">Style ............. Stroke (outline)</text>
+    <text x="610" y="136">Size .............. 24 x 24 px</text>
+    <text x="610" y="152">Stroke-width ...... 1.5px</text>
+    <text x="610" y="168">Stroke-linecap .... round</text>
+    <text x="610" y="184">Stroke-linejoin ... round</text>
+    <text x="610" y="200">Fill .............. none</text>
+    <text x="610" y="216">Grid .............. 24px / 2px safe zone</text>
+    <text x="610" y="232">Color ............. currentColor</text>
+    <text x="610" y="248">ViewBox ........... 0 0 24 24</text>
+    <text x="610" y="264">Optical size ...... 20px (within grid)</text>
+  </g>
+
+  <!-- Recommended library -->
+  <rect x="590" y="296" width="290" height="62" rx="6" fill="#0D1F35" stroke="#00D4AA" stroke-width="1" opacity="0.9"/>
+  <text x="610" y="318" fill="#00D4AA" font-family="'SF Mono', Consolas, monospace" font-size="9" font-weight="600">RECOMMENDED LIBRARY</text>
+  <text x="610" y="336" fill="#FFFFFF" font-family="'SF Mono', Consolas, monospace" font-size="10">Lucide Icons  (lucide.dev)</text>
+  <text x="610" y="350" fill="#8892B0" font-family="'SF Mono', Consolas, monospace" font-size="8">开源  ·  一致风格  ·  Figma可用  ·  MIT License</text>
+
+  <!-- Usage notes -->
+  <rect x="590" y="376" width="290" height="88" rx="6" fill="#0D1F35" stroke="#1E3048" stroke-width="1"/>
+  <text x="610" y="398" fill="#FFFFFF" font-family="'SF Mono', Consolas, monospace" font-size="11" font-weight="600">Usage Notes</text>
+  <line x1="610" y1="408" x2="860" y2="408" stroke="#1E3048" stroke-width="1"/>
+  <g fill="#8892B0" font-family="'SF Mono', Consolas, monospace" font-size="8.5">
+    <text x="610" y="426">- Always use stroke style, never fill</text>
+    <text x="610" y="440">- Respect 2px safe zone inside viewBox</text>
+    <text x="610" y="454">- Scale using predefined size tokens only</text>
+  </g>
+
+  <!-- Size tokens -->
+  <rect x="590" y="482" width="290" height="40" rx="6" fill="#0D1F35" stroke="#1E3048" stroke-width="1"/>
+  <text x="610" y="502" fill="#8892B0" font-family="'SF Mono', Consolas, monospace" font-size="8.5">xs: 12  sm: 16  md: 20  lg: 24  xl: 32</text>
+  <text x="610" y="514" fill="#4A5568" font-family="'SF Mono', Consolas, monospace" font-size="7.5">Based on 4px grid system</text>
+
+  <!-- Bottom note -->
+  <rect x="40" y="538" width="540" height="24" rx="4" fill="#0D1F35" stroke="#1E3048" stroke-width="1"/>
+  <text x="52" y="554" fill="#8892B0" font-family="'SF Mono', Consolas, monospace" font-size="9">推荐图标库: Lucide Icons (lucide.dev) — 开源、一致风格、Figma可用</text>
+
+  <!-- Decorative corner marks -->
+  <g stroke="#233554" stroke-width="1" fill="none" opacity="0.3">
+    <path d="M8 8 H28 M8 8 V28"/>
+    <path d="M892 8 H872 M892 8 V28"/>
+    <path d="M8 592 H28 M8 592 V572"/>
+    <path d="M892 592 H872 M892 592 V572"/>
+  </g>
+</svg>

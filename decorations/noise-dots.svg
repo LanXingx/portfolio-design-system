@@ -1,0 +1,38 @@
+<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Scattered noise dots -->
+  <circle cx="23" cy="15" r="1" fill="#00D4AA" opacity="0.4"/>
+  <circle cx="67" cy="28" r="1.5" fill="#00B4D8" opacity="0.3"/>
+  <circle cx="145" cy="19" r="1" fill="#00D4AA" opacity="0.5"/>
+  <circle cx="180" cy="42" r="1.5" fill="#00B4D8" opacity="0.4"/>
+  <circle cx="34" cy="58" r="1" fill="#00D4AA" opacity="0.6"/>
+  <circle cx="89" cy="63" r="1.5" fill="#00B4D8" opacity="0.3"/>
+  <circle cx="156" cy="71" r="1" fill="#00D4AA" opacity="0.4"/>
+  <circle cx="12" cy="95" r="1.5" fill="#00B4D8" opacity="0.5"/>
+  <circle cx="78" cy="102" r="1" fill="#00D4AA" opacity="0.3"/>
+  <circle cx="134" cy="88" r="1.5" fill="#00B4D8" opacity="0.6"/>
+  <circle cx="192" cy="110" r="1" fill="#00D4AA" opacity="0.4"/>
+  <circle cx="45" cy="123" r="1.5" fill="#00B4D8" opacity="0.3"/>
+  <circle cx="112" cy="135" r="1" fill="#00D4AA" opacity="0.5"/>
+  <circle cx="167" cy="128" r="1.5" fill="#00B4D8" opacity="0.4"/>
+  <circle cx="28" cy="156" r="1" fill="#00D4AA" opacity="0.6"/>
+  <circle cx="95" cy="167" r="1.5" fill="#00B4D8" opacity="0.3"/>
+  <circle cx="178" cy="159" r="1" fill="#00D4AA" opacity="0.4"/>
+  <circle cx="56" cy="182" r="1.5" fill="#00B4D8" opacity="0.5"/>
+  <circle cx="143" cy="191" r="1" fill="#00D4AA" opacity="0.3"/>
+  <circle cx="188" cy="175" r="1.5" fill="#00B4D8" opacity="0.6"/>
+  <circle cx="8" cy="38" r="1" fill="#00D4AA" opacity="0.4"/>
+  <circle cx="52" cy="7" r="1.5" fill="#00B4D8" opacity="0.3"/>
+  <circle cx="121" cy="45" r="1" fill="#00D4AA" opacity="0.5"/>
+  <circle cx="198" cy="67" r="1.5" fill="#00B4D8" opacity="0.4"/>
+  <circle cx="73" cy="148" r="1" fill="#00D4AA" opacity="0.6"/>
+  <circle cx="165" cy="8" r="1.5" fill="#00B4D8" opacity="0.3"/>
+  <circle cx="41" cy="89" r="1" fill="#00D4AA" opacity="0.4"/>
+  <circle cx="108" cy="178" r="1.5" fill="#00B4D8" opacity="0.5"/>
+  <circle cx="187" cy="143" r="1" fill="#00D4AA" opacity="0.3"/>
+  <circle cx="19" cy="198" r="1.5" fill="#00B4D8" opacity="0.6"/>
+  <circle cx="154" cy="112" r="1" fill="#00D4AA" opacity="0.4"/>
+  <circle cx="86" cy="22" r="1.5" fill="#00B4D8" opacity="0.3"/>
+  <circle cx="132" cy="165" r="1" fill="#00D4AA" opacity="0.5"/>
+  <circle cx="62" cy="83" r="1.5" fill="#00B4D8" opacity="0.4"/>
+  <circle cx="175" cy="196" r="1" fill="#00D4AA" opacity="0.6"/>
+</svg>

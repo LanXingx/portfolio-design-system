@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+
+  <!-- Background -->
+  <rect width="1200" height="700" fill="#060E1A"/>
+
+  <!-- ============ TITLE ============ -->
+  <text x="24" y="30" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700">12-Column Grid System / &#x5341;&#x4E8C;&#x680F;&#x6805;&#x683C;&#x7CFB;&#x7EDF;</text>
+  <line x1="24" y1="38" x2="430" y2="38" stroke="#00D4AA" stroke-width="2" opacity="0.4"/>
+
+  <!-- ============ SECTION 1: GRID STRUCTURE ============ -->
+  <text x="24" y="60" fill="#6B7B8D" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="600" letter-spacing="1.5">GRID STRUCTURE / &#x7F51;&#x683C;&#x7ED3;&#x6784;</text>
+
+  <!-- Gutter background strip (visible through gaps between columns) -->
+  <rect x="48" y="72" width="1104" height="70" rx="3" fill="#0D1A2D"/>
+
+  <!-- Margin zones -->
+  <rect x="24" y="72" width="24" height="70" rx="2" fill="#0A1525"/>
+  <rect x="1152" y="72" width="24" height="70" rx="2" fill="#0A1525"/>
+
+  <!-- 12 Columns -->
+  <rect x="72" y="72" width="78" height="70" rx="2" fill="#00D4AA" fill-opacity="0.07" stroke="#00D4AA" stroke-width="1" stroke-opacity="0.35"/>
+  <rect x="174" y="72" width="78" height="70" rx="2" fill="#00D4AA" fill-opacity="0.07" stroke="#00D4AA" stroke-width="1" stroke-opacity="0.35"/>
+  <rect x="276" y="72" width="78" height="70" rx="2" fill="#00D4AA" fill-opacity="0.07" stroke="#00D4AA" stroke-width="1" stroke-opacity="0.35"/>
+  <rect x="378" y="72" width="78" height="70" rx="2" fill="#00D4AA" fill-opacity="0.07" stroke="#00D4AA" stroke-width="1" stroke-opacity="0.35"/>
+  <rect x="480" y="72" width="78" height="70" rx="2" fill="#00D4AA" fill-opacity="0.07" stroke="#00D4AA" stroke-width="1" stroke-opacity="0.35"/>
+  <rect x="582" y="72" width="78" height="70" rx="2" fill="#00D4AA" fill-opacity="0.07" stroke="#00D4AA" stroke-width="1" stroke-opacity="0.35"/>
+  <rect x="684" y="72" width="78" height="70" rx="2" fill="#00D4AA" fill-opacity="0.07" stroke="#00D4AA" stroke-width="1" stroke-opacity="0.35"/>
+  <rect x="786" y="72" width="78" height="70" rx="2" fill="#00D4AA" fill-opacity="0.07" stroke="#00D4AA" stroke-width="1" stroke-opacity="0.35"/>
+  <rect x="888" y="72" width="78" height="70" rx="2" fill="#00D4AA" fill-opacity="0.07" stroke="#00D4AA" stroke-width="1" stroke-opacity="0.35"/>
+  <rect x="990" y="72" width="78" height="70" rx="2" fill="#00D4AA" fill-opacity="0.07" stroke="#00D4AA" stroke-width="1" stroke-opacity="0.35"/>
+  <rect x="1092" y="72" width="78" height="70" rx="2" fill="#00D4AA" fill-opacity="0.07" stroke="#00D4AA" stroke-width="1" stroke-opacity="0.35"/>
+  <rect x="1194" y="72" width="78" height="70" rx="2" fill="#00D4AA" fill-opacity="0.07" stroke="#00D4AA" stroke-width="1" stroke-opacity="0.35"/>
+
+  <!-- Column number labels (inside top of each column) -->
+  <text x="111" y="83" fill="#00D4AA" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle" opacity="0.45">1</text>
+  <text x="213" y="83" fill="#00D4AA" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle" opacity="0.45">2</text>
+  <text x="315" y="83" fill="#00D4AA" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle" opacity="0.45">3</text>
+  <text x="417" y="83" fill="#00D4AA" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle" opacity="0.45">4</text>
+  <text x="519" y="83" fill="#00D4AA" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle" opacity="0.45">5</text>
+  <text x="621" y="83" fill="#00D4AA" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle" opacity="0.45">6</text>
+  <text x="723" y="83" fill="#00D4AA" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle" opacity="0.45">7</text>
+  <text x="825" y="83" fill="#00D4AA" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle" opacity="0.45">8</text>
+  <text x="927" y="83" fill="#00D4AA" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle" opacity="0.45">9</text>
+  <text x="1029" y="83" fill="#00D4AA" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle" opacity="0.45">10</text>
+  <text x="1131" y="83" fill="#00D4AA" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle" opacity="0.45">11</text>
+  <text x="1233" y="83" fill="#00D4AA" font-family="system-ui, -apple-system, sans-serif" font-size="7" text-anchor="middle" opacity="0.45">12</text>
+
+  <!-- ===== DIMENSION ANNOTATIONS BELOW GRID ===== -->
+
+  <!-- Margin annotation (left) -->
+  <line x1="24" y1="146" x2="24" y2="154" stroke="#4A5568" stroke-width="0.75"/>
+  <line x1="48" y1="146" x2="48" y2="154" stroke="#4A5568" stroke-width="0.75"/>
+  <line x1="24" y1="150" x2="48" y2="150" stroke="#4A5568" stroke-width="0.75"/>
+  <text x="36" y="166" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">Margin</text>
+  <text x="36" y="176" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">&#x8FB9;&#x8DDD; 48px</text>
+
+  <!-- Gutter annotation (gutter 1: x=150 to x=174) -->
+  <line x1="150" y1="146" x2="150" y2="154" stroke="#4A5568" stroke-width="0.75"/>
+  <line x1="174" y1="146" x2="174" y2="154" stroke="#4A5568" stroke-width="0.75"/>
+  <line x1="150" y1="150" x2="174" y2="150" stroke="#4A5568" stroke-width="0.75"/>
+  <text x="162" y="166" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">Gutter</text>
+  <text x="162" y="176" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">&#x95F4;&#x8DDD; 24px</text>
+
+  <!-- Column annotation (column 2: x=174 to x=252) -->
+  <line x1="174" y1="146" x2="174" y2="154" stroke="#4A5568" stroke-width="0.75"/>
+  <line x1="252" y1="146" x2="252" y2="154" stroke="#4A5568" stroke-width="0.75"/>
+  <line x1="174" y1="150" x2="252" y2="150" stroke="#4A5568" stroke-width="0.75"/>
+  <text x="213" y="166" fill="#00D4AA" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">Column / &#x5217;</text>
+  <text x="213" y="176" fill="#00D4AA" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">78px</text>
+
+  <!-- Margin annotation (right) -->
+  <line x1="1152" y1="146" x2="1152" y2="154" stroke="#4A5568" stroke-width="0.75"/>
+  <line x1="1176" y1="146" x2="1176" y2="154" stroke="#4A5568" stroke-width="0.75"/>
+  <line x1="1152" y1="150" x2="1176" y2="150" stroke="#4A5568" stroke-width="0.75"/>
+  <text x="1164" y="166" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">Margin</text>
+  <text x="1164" y="176" fill="#8B949E" font-family="system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle">&#x8FB9;&#x8DDD; 48px</text>
+
+  <!-- Total width annotation -->
+  <line x1="24" y1="186" x2="24" y2="194" stroke="#4A5568" stroke-width="0.75"/>
+  <line x1="1176" y1="186" x2="1176" y2="194" stroke="#4A5568" stroke-width="0.75"/>
+  <line x1="24" y1="190" x2="1176" y2="190" stroke="#4A5568" stroke-width="0.75" stroke-dasharray="6 3"/>
+  <text x="600" y="204" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="9" text-anchor="middle">Total: 1152px = 1920 - 2&#xD7;48px Margin = 12&#xD7;78px Column + 11&#xD7;24px Gutter</text>
+
+  <!-- ============ SECTION 2: COLUMN SPANS ============ -->
+  <text x="24" y="232" fill="#6B7B8D" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="600" letter-spacing="1.5">COLUMN SPANS / &#x5E38;&#x7528;&#x680F;&#x4F4D;&#x8DE8;&#x5EA6;</text>
+
+  <!-- Row 1: col-3, col-4, col-6 -->
+
+  <!-- col-3 (25%): 282px = 3*78 + 2*24 -->
+  <rect x="24" y="244" width="282" height="26" rx="4" fill="#00D4AA" fill-opacity="0.12" stroke="#00D4AA" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="165" y="262" fill="#00D4AA" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">col-3 (25%) &#x4FA7;&#x8FB9;&#x680F; Sidebar</text>
+
+  <!-- col-4 (33%): 384px = 4*78 + 3*24 -->
+  <rect x="318" y="244" width="384" height="26" rx="4" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="510" y="262" fill="#60A5FA" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">col-4 (33%) &#x4FE1;&#x606F;&#x9762;&#x677F;</text>
+
+  <!-- col-6 (50%): 588px -->
+  <rect x="714" y="244" width="588" height="26" rx="4" fill="#8B5CF6" fill-opacity="0.12" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="1008" y="262" fill="#A78BFA" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">col-6 (50%) &#x534A;&#x5BBD;&#x5E03;&#x5C40;</text>
+
+  <!-- Row 2: col-8, col-9, col-12 -->
+
+  <!-- col-8 (67%): 792px -->
+  <rect x="24" y="288" width="792" height="26" rx="4" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="420" y="306" fill="#FBBF24" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">col-8 (67%) &#x4E3B;&#x5185;&#x5BB9;&#x533A;</text>
+
+  <!-- col-9 (75%): 894px -->
+  <rect x="24" y="330" width="894" height="26" rx="4" fill="#EF4444" fill-opacity="0.12" stroke="#EF4444" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="471" y="348" fill="#F87171" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">col-9 (75%) &#x5185;&#x5BB9;+&#x4FA7;&#x680F;</text>
+
+  <!-- col-12 (100%): 1152px -->
+  <rect x="24" y="372" width="1152" height="26" rx="4" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="600" y="390" fill="#34D399" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">col-12 (100%) &#x6EE1;&#x5BBD; Full Width</text>
+
+  <!-- ============ SECTION 3: LAYOUT PATTERNS ============ -->
+  <line x1="24" y1="415" x2="1176" y2="415" stroke="#1E3A5F" stroke-width="0.5" opacity="0.4"/>
+  <text x="24" y="438" fill="#6B7B8D" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="600" letter-spacing="1.5">LAYOUT PATTERNS / B&#x7AEF;&#x5E38;&#x89C1;&#x5E03;&#x5C40;</text>
+
+  <!-- Pattern titles -->
+  <text x="344" y="458" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">&#x7ECF;&#x5178;&#x7BA1;&#x7406;&#x540E;&#x53F0;</text>
+  <text x="344" y="470" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="9" text-anchor="middle">col-3 + col-9</text>
+
+  <text x="664" y="458" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">&#x6570;&#x636E;&#x770B;&#x677F;</text>
+  <text x="664" y="470" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="9" text-anchor="middle">3 &#xD7; col-4</text>
+
+  <text x="984" y="458" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">&#x8BE6;&#x60C5;&#x9875;</text>
+  <text x="984" y="470" fill="#4A5568" font-family="system-ui, -apple-system, sans-serif" font-size="9" text-anchor="middle">col-8 + col-4</text>
+
+  <!-- ===== Pattern 1: Classic Admin (col-3 + col-9) ===== -->
+  <!-- Box: x=216, w=256, y=478, h=88 -->
+  <rect x="216" y="478" width="256" height="88" rx="6" fill="#0F1D30" stroke="#1E3A5F" stroke-width="1"/>
+  <!-- Sidebar (col-3 = 56px) -->
+  <rect x="219" y="481" width="56" height="82" rx="4" fill="#00D4AA" fill-opacity="0.1"/>
+  <!-- Sidebar mini elements -->
+  <rect x="225" y="488" width="44" height="4" rx="2" fill="#00D4AA" fill-opacity="0.25"/>
+  <rect x="225" y="496" width="32" height="3" rx="1.5" fill="#00D4AA" fill-opacity="0.12"/>
+  <rect x="225" y="503" width="38" height="3" rx="1.5" fill="#00D4AA" fill-opacity="0.12"/>
+  <rect x="225" y="510" width="28" height="3" rx="1.5" fill="#00D4AA" fill-opacity="0.12"/>
+  <rect x="225" y="517" width="34" height="3" rx="1.5" fill="#00D4AA" fill-opacity="0.12"/>
+  <rect x="225" y="524" width="30" height="3" rx="1.5" fill="#00D4AA" fill-opacity="0.12"/>
+  <rect x="225" y="531" width="36" height="3" rx="1.5" fill="#00D4AA" fill-opacity="0.12"/>
+  <rect x="225" y="538" width="26" height="3" rx="1.5" fill="#00D4AA" fill-opacity="0.12"/>
+  <!-- Main content (col-9 = 194px) -->
+  <rect x="278" y="481" width="191" height="82" rx="4" fill="#13263E"/>
+  <!-- Main mini elements -->
+  <rect x="284" y="487" width="179" height="12" rx="3" fill="#1A3050"/>
+  <rect x="284" y="504" width="120" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="284" y="511" width="160" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="284" y="518" width="100" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="284" y="525" width="140" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="284" y="535" width="80" height="22" rx="4" fill="#1A3050"/>
+  <rect x="370" y="535" width="80" height="22" rx="4" fill="#1A3050"/>
+
+  <!-- ===== Pattern 2: Data Dashboard (3 x col-4) ===== -->
+  <!-- Box: x=536, w=256, y=478, h=88 -->
+  <rect x="536" y="478" width="256" height="88" rx="6" fill="#0F1D30" stroke="#1E3A5F" stroke-width="1"/>
+  <!-- Card 1: x=539, w=80 -->
+  <rect x="539" y="481" width="80" height="82" rx="4" fill="#13263E"/>
+  <rect x="545" y="487" width="40" height="4" rx="2" fill="#3B82F6" fill-opacity="0.3"/>
+  <rect x="545" y="496" width="68" height="14" rx="3" fill="#1A3050"/>
+  <rect x="545" y="515" width="50" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="545" y="522" width="60" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="545" y="532" width="68" height="26" rx="3" fill="#1A3050"/>
+  <!-- Card 2: x=624, w=80 -->
+  <rect x="624" y="481" width="80" height="82" rx="4" fill="#13263E"/>
+  <rect x="630" y="487" width="36" height="4" rx="2" fill="#8B5CF6" fill-opacity="0.3"/>
+  <rect x="630" y="496" width="68" height="14" rx="3" fill="#1A3050"/>
+  <rect x="630" y="515" width="44" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="630" y="522" width="56" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="630" y="532" width="68" height="26" rx="3" fill="#1A3050"/>
+  <!-- Card 3: x=709, w=80 -->
+  <rect x="709" y="481" width="80" height="82" rx="4" fill="#13263E"/>
+  <rect x="715" y="487" width="44" height="4" rx="2" fill="#F59E0B" fill-opacity="0.3"/>
+  <rect x="715" y="496" width="68" height="14" rx="3" fill="#1A3050"/>
+  <rect x="715" y="515" width="52" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="715" y="522" width="62" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="715" y="532" width="68" height="26" rx="3" fill="#1A3050"/>
+
+  <!-- ===== Pattern 3: Detail Page (col-8 + col-4) ===== -->
+  <!-- Box: x=856, w=256, y=478, h=88 -->
+  <rect x="856" y="478" width="256" height="88" rx="6" fill="#0F1D30" stroke="#1E3A5F" stroke-width="1"/>
+  <!-- Main (col-8 ~ 165px) -->
+  <rect x="859" y="481" width="165" height="82" rx="4" fill="#13263E"/>
+  <!-- Main mini elements -->
+  <rect x="865" y="487" width="153" height="10" rx="3" fill="#1A3050"/>
+  <rect x="865" y="502" width="110" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="865" y="509" width="140" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="865" y="516" width="90" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="865" y="523" width="130" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="865" y="530" width="75" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="865" y="540" width="68" height="18" rx="3" fill="#1A3050"/>
+  <!-- Sidebar info (col-4 ~ 82px) -->
+  <rect x="1027" y="481" width="82" height="82" rx="4" fill="#00D4AA" fill-opacity="0.06"/>
+  <!-- Sidebar mini elements -->
+  <rect x="1033" y="487" width="50" height="4" rx="2" fill="#00D4AA" fill-opacity="0.2"/>
+  <rect x="1033" y="496" width="70" height="16" rx="3" fill="#0F2540"/>
+  <rect x="1033" y="517" width="55" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="1033" y="524" width="65" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="1033" y="531" width="45" height="3" rx="1.5" fill="#1E3A5F"/>
+  <rect x="1033" y="541" width="70" height="16" rx="3" fill="#0F2540"/>
+
+  <!-- ===== FORMULA ANNOTATION ===== -->
+  <text x="600" y="590" fill="#2D3748" font-family="system-ui, -apple-system, sans-serif" font-size="9" text-anchor="middle">1152px = 12 &#xD7; 78px (Column) + 11 &#xD7; 24px (Gutter)  |  Viewport: 1920px  |  Margin: 48px &#xD7; 2</text>
+
+  <!-- Responsive breakpoint hints -->
+  <text x="600" y="612" fill="#2D3748" font-family="system-ui, -apple-system, sans-serif" font-size="9" text-anchor="middle">Breakpoints: 1920px (Desktop) &#x2192; 1440px (Laptop) &#x2192; 1024px (Tablet) &#x2192; 768px (Mobile)</text>
+
+</svg>

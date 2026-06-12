@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="800" height="350">
+  <defs>
+    <style>
+      text { font-family: 'SF Pro Display', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    </style>
+    <!-- Rounded bar cap style -->
+    <linearGradient id="barGrad1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D4AA" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#00D4AA" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="barGrad2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00B4D8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#00B4D8" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="350" fill="#0A1628"/>
+
+  <!-- Title -->
+  <text x="400" y="32" fill="white" font-size="16" font-weight="600" text-anchor="middle">Motion Duration / 动效时长阶梯</text>
+
+  <!-- Subtitle -->
+  <text x="400" y="52" fill="#64748B" font-size="10" text-anchor="middle">更长的时长意味着更大的变化幅度和更强的视觉引导</text>
+
+  <!-- ============================================================ -->
+  <!-- Bar 1: Instant / 即时 — 100ms                                  -->
+  <!-- Y center: 90                                                  -->
+  <!-- ============================================================ -->
+
+  <!-- Duration label (left) -->
+  <text x="40" y="86" fill="white" font-size="12" font-weight="500">Instant / 即时</text>
+  <text x="40" y="100" fill="#00D4AA" font-size="11" font-weight="600">100ms</text>
+
+  <!-- Bar track -->
+  <rect x="210" y="80" width="340" height="20" rx="10" fill="#112240"/>
+  <!-- Bar fill (60px) -->
+  <rect x="210" y="80" width="60" height="20" rx="10" fill="url(#barGrad1)"/>
+  <!-- Bar glow dot -->
+  <circle cx="270" cy="90" r="4" fill="#00D4AA" opacity="0.6"/>
+
+  <!-- Annotation (right) -->
+  <text x="570" y="94" fill="#94A3B8" font-size="10">按钮反馈、开关切换</text>
+
+  <!-- ============================================================ -->
+  <!-- Bar 2: Fast / 快速 — 150ms                                    -->
+  <!-- Y center: 145                                                 -->
+  <!-- ============================================================ -->
+
+  <!-- Duration label (left) -->
+  <text x="40" y="141" fill="white" font-size="12" font-weight="500">Fast / 快速</text>
+  <text x="40" y="155" fill="#00D4AA" font-size="11" font-weight="600">150ms</text>
+
+  <!-- Bar track -->
+  <rect x="210" y="135" width="340" height="20" rx="10" fill="#112240"/>
+  <!-- Bar fill (100px) -->
+  <rect x="210" y="135" width="100" height="20" rx="10" fill="url(#barGrad1)"/>
+  <!-- Bar glow dot -->
+  <circle cx="310" cy="145" r="4" fill="#00D4AA" opacity="0.6"/>
+
+  <!-- Annotation (right) -->
+  <text x="570" y="149" fill="#94A3B8" font-size="10">hover变色、tooltip出现</text>
+
+  <!-- ============================================================ -->
+  <!-- Bar 3: Normal / 标准 — 200ms                                  -->
+  <!-- Y center: 200                                                 -->
+  <!-- ============================================================ -->
+
+  <!-- Duration label (left) -->
+  <text x="40" y="196" fill="white" font-size="12" font-weight="500">Normal / 标准</text>
+  <text x="40" y="210" fill="#00D4AA" font-size="11" font-weight="600">200ms</text>
+
+  <!-- Bar track -->
+  <rect x="210" y="190" width="340" height="20" rx="10" fill="#112240"/>
+  <!-- Bar fill (140px) -->
+  <rect x="210" y="190" width="140" height="20" rx="10" fill="url(#barGrad1)"/>
+  <!-- Bar glow dot -->
+  <circle cx="350" cy="200" r="4" fill="#00D4AA" opacity="0.6"/>
+
+  <!-- Annotation (right) -->
+  <text x="570" y="204" fill="#94A3B8" font-size="10">面板展开、下拉菜单</text>
+
+  <!-- ============================================================ -->
+  <!-- Bar 4: Slow / 慢速 — 300ms                                    -->
+  <!-- Y center: 255                                                 -->
+  <!-- ============================================================ -->
+
+  <!-- Duration label (left) -->
+  <text x="40" y="251" fill="white" font-size="12" font-weight="500">Slow / 慢速</text>
+  <text x="40" y="265" fill="#00B4D8" font-size="11" font-weight="600">300ms</text>
+
+  <!-- Bar track -->
+  <rect x="210" y="245" width="340" height="20" rx="10" fill="#112240"/>
+  <!-- Bar fill (200px) -->
+  <rect x="210" y="245" width="200" height="20" rx="10" fill="url(#barGrad2)"/>
+  <!-- Bar glow dot -->
+  <circle cx="410" cy="255" r="4" fill="#00B4D8" opacity="0.6"/>
+
+  <!-- Annotation (right) -->
+  <text x="570" y="259" fill="#94A3B8" font-size="10">页面过渡、弹窗出现</text>
+
+  <!-- ============================================================ -->
+  <!-- Bar 5: Deliberate / 缓慢 — 500ms                              -->
+  <!-- Y center: 310                                                 -->
+  <!-- ============================================================ -->
+
+  <!-- Duration label (left) -->
+  <text x="40" y="306" fill="white" font-size="12" font-weight="500">Deliberate / 缓慢</text>
+  <text x="40" y="320" fill="#00B4D8" font-size="11" font-weight="600">500ms</text>
+
+  <!-- Bar track -->
+  <rect x="210" y="300" width="340" height="20" rx="10" fill="#112240"/>
+  <!-- Bar fill (280px) -->
+  <rect x="210" y="300" width="280" height="20" rx="10" fill="url(#barGrad2)"/>
+  <!-- Bar glow dot -->
+  <circle cx="490" cy="310" r="4" fill="#00B4D8" opacity="0.6"/>
+
+  <!-- Annotation (right) -->
+  <text x="570" y="314" fill="#94A3B8" font-size="10">大区域动画、骨架屏</text>
+
+  <!-- ============================================================ -->
+  <!-- Time scale reference at bottom                                -->
+  <!-- ============================================================ -->
+  <line x1="210" y1="335" x2="550" y2="335" stroke="#1E3A5F" stroke-width="0.5"/>
+  <text x="210" y="345" fill="#334155" font-size="7" text-anchor="start">0ms</text>
+  <text x="278" y="345" fill="#334155" font-size="7" text-anchor="middle">100ms</text>
+  <text x="346" y="345" fill="#334155" font-size="7" text-anchor="middle">200ms</text>
+  <text x="414" y="345" fill="#334155" font-size="7" text-anchor="middle">300ms</text>
+  <text x="482" y="345" fill="#334155" font-size="7" text-anchor="middle">400ms</text>
+  <text x="550" y="345" fill="#334155" font-size="7" text-anchor="middle">500ms</text>
+</svg>

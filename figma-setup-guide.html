@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figma 快速搭建指南 - Portfolio Design System</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg-deepest: #060E1A;
+    --bg-primary: #0A1628;
+    --bg-secondary: #112240;
+    --bg-card: #1A2D4A;
+    --border: #1E3A5F;
+    --accent: #00D4AA;
+    --accent2: #00B4D8;
+    --accent-glow: rgba(0,212,170,0.15);
+    --text: #FFFFFF;
+    --text2: #8892B0;
+    --text3: #4A5568;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    background: var(--bg-deepest);
+    color: var(--text);
+    line-height: 1.7;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 32px 96px;
+  }
+
+  h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 20px;
+    color: var(--accent);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 48px;
+    line-height: 1.8;
+  }
+
+  .step-block {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .step-number {
+    position: absolute;
+    top: -14px;
+    left: 24px;
+    background: var(--accent);
+    color: var(--bg-deepest);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  .step-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    margin-top: 8px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 20px;
+    line-height: 1.8;
+  }
+
+  .step-action {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .step-action p {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.9;
+    margin: 0;
+  }
+
+  .step-action strong {
+    color: var(--accent);
+  }
+
+  code {
+    background: var(--bg-secondary);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+
+  .step-note {
+    background: var(--accent-glow);
+    border: 1px solid rgba(0,212,170,0.3);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 16px;
+    line-height: 1.8;
+  }
+
+  .step-note strong {
+    color: var(--accent);
+  }
+
+  .file-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .file-item {
+    background: var(--bg-secondary);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .file-item .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 48px 0;
+  }
+
+  .section-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+  }
+
+  .plugin-card {
+    display: flex;
+    gap: 16px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+
+  .plugin-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--accent-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+
+  .plugin-info h4 {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .plugin-info p {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  .time-estimate {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-secondary);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 32px;
+  }
+
+  .time-estimate strong {
+    color: var(--accent);
+  }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+  }
+
+  .checklist li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .checklist li:last-child {
+    border-bottom: none;
+  }
+
+  .check-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 11px;
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<h1>Figma Setup Guide</h1>
+<p class="subtitle">
+  这份指南将帮助你在 <strong>15-20 分钟内</strong> 将整套设计规范搭建到 Figma 中。<br>
+  搭建完成后，你将拥有完整的 Color Styles、Text Styles、组件库和页面模板，可以直接开始制作作品集。
+</p>
+
+<div class="time-estimate">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+  预计耗时：<strong>15-20 分钟</strong>
+</div>
+
+<!-- ===== PREREQUISITES ===== -->
+<div class="section-label">// 准备工作</div>
+
+<div class="step-block">
+  <div class="step-number">STEP 0</div>
+  <div class="step-title">准备工作</div>
+  <div class="step-desc">在开始之前，请确保你已经完成以下准备：</div>
+
+  <ul class="checklist">
+    <li>
+      <span class="check-icon">□</span>
+      安装 <strong>4 种字体</strong>（Google Fonts 免费下载）：
+      <code>Press Start 2P</code>、<code>Inter</code>、<code>Noto Sans SC</code>、<code>JetBrains Mono</code>
+    </li>
+    <li>
+      <span class="check-icon">□</span>
+      在 Figma 中安装 <strong>Tokens Studio</strong> 插件（免费，见下方说明）
+    </li>
+    <li>
+      <span class="check-icon">□</span>
+      新建一个 Figma 文件，命名为 <code>Portfolio Design System</code>
+    </li>
+    <li>
+      <span class="check-icon">□</span>
+      将文件中的 <strong>SVG 资产文件夹</strong> 和 <strong>figma-tokens.json</strong> 准备好
+    </li>
+  </ul>
+
+  <div class="step-note">
+    <strong>Tokens Studio 是什么？</strong><br>
+    Tokens Studio（原名 Figma Tokens）是一个免费的 Figma 插件，可以一键导入 JSON 格式的设计 Token，
+    自动创建 Color Styles、Text Styles、Spacing 等，省去手动逐个创建的麻烦。
+  </div>
+</div>
+
+<div class="divider"></div>
+<div class="section-label">// 核心步骤</div>
+
+<!-- ===== STEP 1: Tokens Studio ===== -->
+<div class="step-block">
+  <div class="step-number">STEP 1</div>
+  <div class="step-title">导入 Design Tokens（自动创建样式）</div>
+  <div class="step-desc">使用 Tokens Studio 插件一键导入所有色彩和字体样式。</div>
+
+  <div class="step-action">
+    <p>
+      <strong>1.</strong> 打开 Figma → 右键 → Plugins → 搜索 <code>Tokens Studio for Figma</code> → 运行插件<br>
+      <strong>2.</strong> 在插件界面中，点击左下角的 <code>Load</code> 按钮<br>
+      <strong>3.</strong> 选择 <code>JSON file</code> 导入方式<br>
+      <strong>4.</strong> 上传本设计系统中的 <code>figma-tokens.json</code> 文件<br>
+      <strong>5.</strong> 插件会自动解析并创建所有的 Color Styles 和 Text Styles<br>
+      <strong>6.</strong> 点击 <code>Apply</code> 将 Token 同步到 Figma 文件中
+    </p>
+  </div>
+
+  <div class="step-note">
+    <strong>导入后你会获得：</strong><br>
+    &bull; 约 30 个 Color Styles（深色 + 浅色双版本）<br>
+    &bull; 9 个 Text Styles（从 Display 到 Label 完整阶梯）<br>
+    &bull; 8 个 Spacing Token<br>
+    &bull; 7 个 Border Radius Token<br>
+    &bull; 3 个 Box Shadow Token<br>
+    &bull; 2 个 Gradient Token
+  </div>
+</div>
+
+<!-- ===== STEP 2: Import SVG Components ===== -->
+<div class="step-block">
+  <div class="step-number">STEP 2</div>
+  <div class="step-title">导入 SVG 组件</div>
+  <div class="step-desc">将所有 SVG 组件文件拖入 Figma，转换为可复用的 Figma Component。</div>
+
+  <div class="step-action">
+    <p>
+      <strong>1.</strong> 在 Figma 左侧面板创建以下页面（Pages）：<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>📐 Design Tokens</code>（Token 定义页）<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>🧩 Components</code>（组件库页）<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>🎨 Decorations</code>（装饰资产页）<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>📄 Pages</code>（实际页面页）<br><br>
+      <strong>2.</strong> 切到 <code>🧩 Components</code> 页面<br><br>
+      <strong>3.</strong> 将以下 SVG 文件<strong>直接拖入</strong> Figma 画布（或 File → Place Image）：
+    </p>
+  </div>
+
+  <div class="file-list">
+    <div class="file-item"><span class="dot" style="background:#00D4AA"></span> cards/project-card-dark.svg</div>
+    <div class="file-item"><span class="dot" style="background:#00D4AA"></span> cards/project-card-light.svg</div>
+    <div class="file-item"><span class="dot" style="background:#00D4AA"></span> cards/skill-card-dark.svg</div>
+    <div class="file-item"><span class="dot" style="background:#00B4D8"></span> controls/buttons.svg</div>
+    <div class="file-item"><span class="dot" style="background:#00B4D8"></span> controls/tags-labels.svg</div>
+    <div class="file-item"><span class="dot" style="background:#00B4D8"></span> controls/navigation.svg</div>
+  </div>
+
+  <div class="step-action" style="margin-top: 16px;">
+    <p>
+      <strong>4.</strong> 选中每个导入的 SVG → 按 <code>Ctrl+Alt+K</code>（Mac: <code>⌘+⌥+K</code>）<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;将其转换为 Figma Component<br><br>
+      <strong>5.</strong> 按照以下命名规则重命名组件：<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>Card/Project/Dark</code><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>Card/Project/Light</code><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>Card/Skill/Dark</code><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>Button/Primary/Md</code>（从 buttons.svg 中拆分各按钮）<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>Tag/Accent</code>（从 tags-labels.svg 中拆分各标签）<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>Nav/Tabs</code> / <code>Nav/Breadcrumb</code>
+    </p>
+  </div>
+
+  <div class="step-note">
+    <strong>小技巧：拆分组件</strong><br>
+    buttons.svg 和 tags-labels.svg 里包含多个变体。导入后可以先 <code>Flatten</code>（Ctrl+E）打散，
+    然后逐个框选单个按钮/标签 → Create Component → 命名。
+    也可以保持整体作为一个"组件展示"使用。
+  </div>
+</div>
+
+<!-- ===== STEP 3: Import Decorations ===== -->
+<div class="step-block">
+  <div class="step-number">STEP 3</div>
+  <div class="step-title">导入装饰图形</div>
+  <div class="step-desc">将 9 种科技风装饰 SVG 导入到装饰资产页。</div>
+
+  <div class="step-action">
+    <p>
+      <strong>1.</strong> 切到 <code>🎨 Decorations</code> 页面<br><br>
+      <strong>2.</strong> 将 decorations 文件夹中的所有 SVG 拖入：<br>
+    </p>
+  </div>
+
+  <div class="file-list">
+    <div class="file-item"><span class="dot" style="background:#F5A623"></span> grid-pattern.svg</div>
+    <div class="file-item"><span class="dot" style="background:#F5A623"></span> code-snippet.svg</div>
+    <div class="file-item"><span class="dot" style="background:#F5A623"></span> pixel-blocks.svg</div>
+    <div class="file-item"><span class="dot" style="background:#F5A623"></span> crosshair-nodes.svg</div>
+    <div class="file-item"><span class="dot" style="background:#F5A623"></span> arrow-symbol.svg</div>
+    <div class="file-item"><span class="dot" style="background:#F5A623"></span> cube-3d.svg</div>
+    <div class="file-item"><span class="dot" style="background:#F5A623"></span> line-chart-deco.svg</div>
+    <div class="file-item"><span class="dot" style="background:#F5A623"></span> noise-dots.svg</div>
+    <div class="file-item"><span class="dot" style="background:#F5A623"></span> code-brackets.svg</div>
+  </div>
+
+  <div class="step-action" style="margin-top: 16px;">
+    <p>
+      <strong>3.</strong> 建议将每个装饰也转为 Component，命名如 <code>Deco/GridPattern</code><br>
+      <strong>4.</strong> 使用时从左侧 Assets 面板拖出，调整大小和透明度即可
+    </p>
+  </div>
+</div>
+
+<!-- ===== STEP 4: Import Layout Templates ===== -->
+<div class="step-block">
+  <div class="step-number">STEP 4</div>
+  <div class="step-title">导入页面布局模板</div>
+  <div class="step-desc">将三个页面布局参考导入，作为搭建实际页面的骨架。</div>
+
+  <div class="step-action">
+    <p>
+      <strong>1.</strong> 切到 <code>📄 Pages</code> 页面<br><br>
+      <strong>2.</strong> 依次导入以下 SVG：<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>templates/overview-layout.svg</code>（目录总览页）<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>templates/project-detail-layout.svg</code>（项目详情页）<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>templates/about-me-layout.svg</code>（关于我页）<br><br>
+      <strong>3.</strong> 这些布局参考是线框图，用于指导你在对应位置放置组件和内容<br>
+      <strong>4.</strong> 在每个模板旁边新建一个 <code>1920×1080</code> 的 Frame，开始搭建实际页面
+    </p>
+  </div>
+
+  <div class="step-note">
+    <strong>搭建建议：</strong><br>
+    &bull; 使用 <code>Auto Layout</code> 来组织卡片网格，设置 gap 为 24px<br>
+    &bull; 安全边距 64px 可以用 Figma 的 Guides（<code>Layout Grid</code> 设置为 Margin 64px）<br>
+    &bull; 所有颜色直接从右侧 Styles 面板选取，不要手动输入色值<br>
+    &bull; 所有文字直接使用 Text Styles，保证全局一致性
+  </div>
+</div>
+
+<!-- ===== STEP 5: Import Color Palette & Typography ===== -->
+<div class="step-block">
+  <div class="step-number">STEP 5</div>
+  <div class="step-title">导入色板和字体参考</div>
+  <div class="step-desc">将色板和字体样例导入到 Design Tokens 页，作为查阅参考。</div>
+
+  <div class="step-action">
+    <p>
+      <strong>1.</strong> 切到 <code>📐 Design Tokens</code> 页面<br><br>
+      <strong>2.</strong> 导入以下参考 SVG：<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>tokens/color-palette-dark.svg</code><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>tokens/color-palette-light.svg</code><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ <code>tokens/typography-specimen.svg</code><br><br>
+      <strong>3.</strong> 这三个文件作为视觉参考，方便你在制作过程中随时查阅配色和字体规范
+    </p>
+  </div>
+</div>
+
+<div class="divider"></div>
+<div class="section-label">// 插件推荐</div>
+
+<div class="step-block" style="padding-top: 24px;">
+  <div class="step-title">推荐安装的 Figma 插件</div>
+  <div class="step-desc">以下插件可以大幅提升你搭建和使用设计系统的效率：</div>
+
+  <div class="plugin-card">
+    <div class="plugin-icon">T</div>
+    <div class="plugin-info">
+      <h4>Tokens Studio for Figma</h4>
+      <p><strong>必装。</strong>导入 figma-tokens.json，一键创建所有 Color / Text / Spacing / Shadow Styles。
+      也支持同步到 Git，团队协作时非常有用。</p>
+    </div>
+  </div>
+
+  <div class="plugin-card">
+    <div class="plugin-icon">S</div>
+    <div class="plugin-info">
+      <h4>Stark - Accessibility</h4>
+      <p>检查色彩对比度是否符合 WCAG 标准，确保你的作品集在各种屏幕上都有良好的可读性。</p>
+    </div>
+  </div>
+
+  <div class="plugin-card">
+    <div class="plugin-icon">A</div>
+    <div class="plugin-info">
+      <h4>Autoflow</h4>
+      <p>自动生成页面之间的流程连线箭头，适合在目录页和项目详情页之间添加导航流程展示。</p>
+    </div>
+  </div>
+
+  <div class="plugin-card">
+    <div class="plugin-icon">U</div>
+    <div class="plugin-info">
+      <h4>Unsplash</h4>
+      <p>直接在 Figma 中插入高质量占位图片，项目卡片和详情页展示区的图片可以快速填充。</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+<div class="section-label">// 文件清单</div>
+
+<div class="step-block" style="padding-top: 24px;">
+  <div class="step-title">完整文件清单</div>
+  <div class="step-desc">确认你的设计系统包包含以下所有文件：</div>
+
+  <ul class="checklist">
+    <li><span class="check-icon" style="color:var(--accent);border-color:var(--accent);">&#10003;</span> <code>design-system-spec.html</code> — 完整规范参考文档（浏览器打开）</li>
+    <li><span class="check-icon" style="color:var(--accent);border-color:var(--accent);">&#10003;</span> <code>figma-tokens.json</code> — Tokens Studio 导入文件（核心）</li>
+    <li><span class="check-icon" style="color:var(--accent);border-color:var(--accent);">&#10003;</span> <code>tokens/color-palette-dark.svg</code> — 深色色板参考</li>
+    <li><span class="check-icon" style="color:var(--accent);border-color:var(--accent);">&#10003;</span> <code>tokens/color-palette-light.svg</code> — 浅色色板参考</li>
+    <li><span class="check-icon" style="color:var(--accent);border-color:var(--accent);">&#10003;</span> <code>tokens/typography-specimen.svg</code> — 字体阶梯参考</li>
+    <li><span class="check-icon" style="color:var(--accent);border-color:var(--accent);">&#10003;</span> <code>components/cards/project-card-dark.svg</code> — 项目卡片（深色）</li>
+    <li><span class="check-icon" style="color:var(--accent);border-color:var(--accent);">&#10003;</span> <code>components/cards/project-card-light.svg</code> — 项目卡片（浅色）</li>
+    <li><span class="check-icon" style="color:var(--accent);border-color:var(--accent);">&#10003;</span> <code>components/cards/skill-card-dark.svg</code> — 技能卡片（深色）</li>
+    <li><span class="check-icon" style="color:var(--accent);border-color:var(--accent);">&#10003;</span> <code>components/controls/buttons.svg</code> — 按钮组件合集</li>
+    <li><span class="check-icon" style="color:var(--accent);border-color:var(--accent);">&#10003;</span> <code>components/controls/tags-labels.svg</code> — 标签组件合集</li>
+    <li><span class="check-icon" style="color:var(--accent);border-color:var(--accent);">&#10003;</span> <code>components/controls/navigation.svg</code> — 导航组件</li>
+    <li><span class="check-icon" style="color:var(--accent);border-color:var(--accent);">&#10003;</span> <code>decorations/*.svg</code> — 9 种装饰图形</li>
+    <li><span class="check-icon" style="color:var(--accent);border-color:var(--accent);">&#10003;</span> <code>templates/overview-layout.svg</code> — 目录页布局</li>
+    <li><span class="check-icon" style="color:var(--accent);border-color:var(--accent);">&#10003;</span> <code>templates/project-detail-layout.svg</code> — 详情页布局</li>
+    <li><span class="check-icon" style="color:var(--accent);border-color:var(--accent);">&#10003;</span> <code>templates/about-me-layout.svg</code> — 关于我页布局</li>
+  </ul>
+</div>
+
+</body>
+</html>

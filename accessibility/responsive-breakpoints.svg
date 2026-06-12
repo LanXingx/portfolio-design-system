@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500">
+  <defs>
+    <style>
+      .t{font-family:-apple-system,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif}
+      .m{font-family:'SF Mono','Cascadia Code',Consolas,monospace}
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="500" fill="#0A1628"/>
+  <rect x="0" y="0" width="1000" height="2" fill="#00D4AA" opacity="0.35"/>
+
+  <!-- ===== TITLE ===== -->
+  <text x="40" y="28" fill="#FFFFFF" font-size="16" font-weight="600" class="t">Responsive Breakpoints / 响应式断点</text>
+  <text x="960" y="28" fill="#4A5568" font-size="9" text-anchor="end" class="t">Design System Layout Grid</text>
+  <line x1="40" y1="40" x2="960" y2="40" stroke="#1A2D4A" stroke-width="0.5"/>
+
+  <!-- ================================================================ -->
+  <!-- DEVICE 1: MOBILE                                                 -->
+  <!-- ================================================================ -->
+  <g transform="translate(87,60)">
+    <!-- Phone frame -->
+    <rect x="0" y="0" width="76" height="140" rx="10" fill="#0D1B2E" stroke="#00D4AA" stroke-width="1.5"/>
+    <!-- Speaker -->
+    <line x1="28" y1="6" x2="48" y2="6" stroke="#1A2D4A" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Screen -->
+    <rect x="4" y="12" width="68" height="110" fill="#0A1628"/>
+    <!-- Wireframe: single column cards -->
+    <rect x="8" y="16" width="60" height="8" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="8" y="28" width="60" height="18" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="8" y="50" width="60" height="18" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="8" y="72" width="60" height="18" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="8" y="94" width="60" height="18" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <!-- Home indicator -->
+    <line x1="24" y1="132" x2="52" y2="132" stroke="#4A5568" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- Mobile labels -->
+  <text x="125" y="215" fill="#FFFFFF" font-size="11" font-weight="600" text-anchor="middle" class="t">Mobile / 移动端</text>
+  <text x="125" y="232" fill="#00D4AA" font-size="13" font-weight="700" text-anchor="middle" class="m">375px</text>
+  <text x="125" y="248" fill="#8892B0" font-size="9" text-anchor="middle" class="m">&lt; 768px</text>
+  <line x1="80" y1="256" x2="170" y2="256" stroke="#1A2D4A" stroke-width="0.5"/>
+  <text x="125" y="270" fill="#4A5568" font-size="9" text-anchor="middle" class="t">单列布局, 折叠导航</text>
+
+  <!-- ================================================================ -->
+  <!-- DEVICE 2: TABLET                                                 -->
+  <!-- ================================================================ -->
+  <g transform="translate(312,60)">
+    <!-- Tablet frame -->
+    <rect x="0" y="0" width="126" height="140" rx="10" fill="#0D1B2E" stroke="#64FFDA" stroke-width="1.5"/>
+    <!-- Camera dot -->
+    <circle cx="63" cy="6" r="2" fill="#1A2D4A"/>
+    <!-- Screen -->
+    <rect x="6" y="12" width="114" height="116" fill="#0A1628"/>
+    <!-- Wireframe: 2-column grid -->
+    <rect x="10" y="16" width="106" height="8" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="10" y="28" width="50" height="20" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="66" y="28" width="50" height="20" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="10" y="52" width="50" height="20" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="66" y="52" width="50" height="20" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="10" y="76" width="50" height="20" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="66" y="76" width="50" height="20" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="10" y="100" width="50" height="20" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="66" y="100" width="50" height="20" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+  </g>
+  <!-- Tablet labels -->
+  <text x="375" y="215" fill="#FFFFFF" font-size="11" font-weight="600" text-anchor="middle" class="t">Tablet / 平板</text>
+  <text x="375" y="232" fill="#64FFDA" font-size="13" font-weight="700" text-anchor="middle" class="m">768px</text>
+  <text x="375" y="248" fill="#8892B0" font-size="9" text-anchor="middle" class="m">768px - 1023px</text>
+  <line x1="320" y1="256" x2="430" y2="256" stroke="#1A2D4A" stroke-width="0.5"/>
+  <text x="375" y="270" fill="#4A5568" font-size="9" text-anchor="middle" class="t">双列布局, 折叠侧栏</text>
+
+  <!-- ================================================================ -->
+  <!-- DEVICE 3: DESKTOP                                                -->
+  <!-- ================================================================ -->
+  <g transform="translate(548,60)">
+    <!-- Monitor frame -->
+    <rect x="0" y="0" width="154" height="108" rx="6" fill="#0D1B2E" stroke="#48C9B0" stroke-width="1.5"/>
+    <!-- Screen -->
+    <rect x="5" y="5" width="144" height="98" fill="#0A1628"/>
+    <!-- Wireframe: sidebar + content -->
+    <rect x="8" y="8" width="138" height="7" rx="1.5" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="8" y="18" width="30" height="80" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="42" y="18" width="104" height="38" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="42" y="60" width="50" height="38" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="96" y="60" width="50" height="38" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <!-- Stand neck -->
+    <rect x="64" y="108" width="26" height="18" rx="2" fill="#0D1B2E" stroke="#48C9B0" stroke-width="0.8"/>
+    <!-- Stand base -->
+    <rect x="42" y="126" width="70" height="6" rx="3" fill="#0D1B2E" stroke="#48C9B0" stroke-width="0.8"/>
+  </g>
+  <!-- Desktop labels -->
+  <text x="625" y="215" fill="#FFFFFF" font-size="11" font-weight="600" text-anchor="middle" class="t">Desktop / 桌面</text>
+  <text x="625" y="232" fill="#48C9B0" font-size="13" font-weight="700" text-anchor="middle" class="m">1024px</text>
+  <text x="625" y="248" fill="#8892B0" font-size="9" text-anchor="middle" class="m">1024px - 1439px</text>
+  <line x1="570" y1="256" x2="680" y2="256" stroke="#1A2D4A" stroke-width="0.5"/>
+  <text x="625" y="270" fill="#4A5568" font-size="9" text-anchor="middle" class="t">侧栏+内容, 12栏栅格</text>
+
+  <!-- ================================================================ -->
+  <!-- DEVICE 4: WIDE                                                   -->
+  <!-- ================================================================ -->
+  <g transform="translate(771,60)">
+    <!-- Wide monitor frame -->
+    <rect x="0" y="0" width="208" height="108" rx="6" fill="#0D1B2E" stroke="#1ABC9C" stroke-width="1.5"/>
+    <!-- Screen -->
+    <rect x="5" y="5" width="198" height="98" fill="#0A1628"/>
+    <!-- Wireframe: sidebar + content + panel -->
+    <rect x="8" y="8" width="192" height="7" rx="1.5" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="8" y="18" width="30" height="80" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="42" y="18" width="108" height="38" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="42" y="60" width="52" height="38" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="98" y="60" width="52" height="38" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <rect x="154" y="18" width="42" height="80" rx="2" fill="#112240" stroke="#1A2D4A" stroke-width="0.3"/>
+    <!-- Stand neck -->
+    <rect x="90" y="108" width="28" height="18" rx="2" fill="#0D1B2E" stroke="#1ABC9C" stroke-width="0.8"/>
+    <!-- Stand base -->
+    <rect x="62" y="126" width="84" height="6" rx="3" fill="#0D1B2E" stroke="#1ABC9C" stroke-width="0.8"/>
+  </g>
+  <!-- Wide labels -->
+  <text x="875" y="215" fill="#FFFFFF" font-size="11" font-weight="600" text-anchor="middle" class="t">Wide / 宽屏</text>
+  <text x="875" y="232" fill="#1ABC9C" font-size="13" font-weight="700" text-anchor="middle" class="m">1440px</text>
+  <text x="875" y="248" fill="#8892B0" font-size="9" text-anchor="middle" class="m">&#x2265; 1440px</text>
+  <line x1="810" y1="256" x2="940" y2="256" stroke="#1A2D4A" stroke-width="0.5"/>
+  <text x="875" y="270" fill="#4A5568" font-size="9" text-anchor="middle" class="t">最大宽度1920px, 居中</text>
+
+  <!-- ================================================================ -->
+  <!-- BREAKPOINT CONNECTORS (vertical dashed lines from devices to bar)-->
+  <!-- ================================================================ -->
+  <line x1="125" y1="278" x2="125" y2="340" stroke="#1A2D4A" stroke-width="0.5" stroke-dasharray="3,3"/>
+  <line x1="375" y1="278" x2="375" y2="340" stroke="#1A2D4A" stroke-width="0.5" stroke-dasharray="3,3"/>
+  <line x1="625" y1="278" x2="625" y2="340" stroke="#1A2D4A" stroke-width="0.5" stroke-dasharray="3,3"/>
+  <line x1="875" y1="278" x2="875" y2="340" stroke="#1A2D4A" stroke-width="0.5" stroke-dasharray="3,3"/>
+
+  <!-- ================================================================ -->
+  <!-- BREAKPOINT SCALE BAR                                             -->
+  <!-- ================================================================ -->
+
+  <!-- Section title -->
+  <rect x="40" y="310" width="3" height="12" rx="1.5" fill="#00D4AA"/>
+  <text x="50" y="320" fill="#FFFFFF" font-size="11" font-weight="600" class="t">Breakpoint Scale / 断点刻度</text>
+
+  <!-- Scale bar background -->
+  <rect x="100" y="340" width="800" height="24" rx="12" fill="#0D1B2E" stroke="#1A2D4A" stroke-width="0.5"/>
+
+  <!-- Mobile segment: 0-767 (width 200) -->
+  <rect x="100" y="340" width="200" height="24" rx="12" fill="#00D4AA" fill-opacity="0.25"/>
+  <!-- Fix left corner overlap -->
+  <rect x="112" y="340" width="188" height="24" fill="#00D4AA" fill-opacity="0.25"/>
+
+  <!-- Tablet segment: 768-1023 (width 150) -->
+  <rect x="300" y="340" width="150" height="24" fill="#64FFDA" fill-opacity="0.22"/>
+
+  <!-- Desktop segment: 1024-1439 (width 200) -->
+  <rect x="450" y="340" width="200" height="24" fill="#48C9B0" fill-opacity="0.20"/>
+
+  <!-- Wide segment: 1440+ (width 250) -->
+  <rect x="650" y="340" width="250" height="24" fill="#1ABC9C" fill-opacity="0.18"/>
+  <!-- Fix right corner overlap -->
+  <rect x="650" y="340" width="238" height="24" fill="#1ABC9C" fill-opacity="0.18"/>
+
+  <!-- Segment dividers -->
+  <line x1="300" y1="340" x2="300" y2="364" stroke="#0A1628" stroke-width="2"/>
+  <line x1="450" y1="340" x2="450" y2="364" stroke="#0A1628" stroke-width="2"/>
+  <line x1="650" y1="340" x2="650" y2="364" stroke="#0A1628" stroke-width="2"/>
+
+  <!-- Segment labels (inside bar) -->
+  <text x="200" y="356" fill="#FFFFFF" font-size="9" font-weight="500" text-anchor="middle" class="t">Mobile</text>
+  <text x="375" y="356" fill="#FFFFFF" font-size="9" font-weight="500" text-anchor="middle" class="t">Tablet</text>
+  <text x="550" y="356" fill="#FFFFFF" font-size="9" font-weight="500" text-anchor="middle" class="t">Desktop</text>
+  <text x="775" y="356" fill="#FFFFFF" font-size="9" font-weight="500" text-anchor="middle" class="t">Wide</text>
+
+  <!-- Tick marks -->
+  <line x1="100" y1="364" x2="100" y2="374" stroke="#4A5568" stroke-width="1"/>
+  <line x1="300" y1="364" x2="300" y2="374" stroke="#4A5568" stroke-width="1"/>
+  <line x1="450" y1="364" x2="450" y2="374" stroke="#4A5568" stroke-width="1"/>
+  <line x1="650" y1="364" x2="650" y2="374" stroke="#4A5568" stroke-width="1"/>
+  <line x1="900" y1="364" x2="900" y2="374" stroke="#4A5568" stroke-width="1"/>
+
+  <!-- Tick labels -->
+  <text x="100" y="386" fill="#8892B0" font-size="9" text-anchor="middle" class="m">0</text>
+  <text x="300" y="386" fill="#8892B0" font-size="9" text-anchor="middle" class="m">768</text>
+  <text x="450" y="386" fill="#8892B0" font-size="9" text-anchor="middle" class="m">1024</text>
+  <text x="650" y="386" fill="#8892B0" font-size="9" text-anchor="middle" class="m">1440</text>
+  <text x="900" y="386" fill="#8892B0" font-size="9" text-anchor="middle" class="m">1920</text>
+  <text x="918" y="386" fill="#4A5568" font-size="8" class="t">px</text>
+
+  <!-- Range sub-labels -->
+  <text x="200" y="400" fill="#4A5568" font-size="8" text-anchor="middle" class="m">0 - 767px</text>
+  <text x="375" y="400" fill="#4A5568" font-size="8" text-anchor="middle" class="m">768 - 1023px</text>
+  <text x="550" y="400" fill="#4A5568" font-size="8" text-anchor="middle" class="m">1024 - 1439px</text>
+  <text x="775" y="400" fill="#4A5568" font-size="8" text-anchor="middle" class="m">&#x2265; 1440px</text>
+
+  <!-- ================================================================ -->
+  <!-- LEGEND                                                           -->
+  <!-- ================================================================ -->
+  <line x1="40" y1="420" x2="960" y2="420" stroke="#1A2D4A" stroke-width="0.3"/>
+
+  <circle cx="110" cy="440" r="5" fill="#00D4AA" fill-opacity="0.6"/>
+  <text x="120" y="443" fill="#8892B0" font-size="9" class="t">Mobile 移动端</text>
+
+  <circle cx="280" cy="440" r="5" fill="#64FFDA" fill-opacity="0.6"/>
+  <text x="290" y="443" fill="#8892B0" font-size="9" class="t">Tablet 平板</text>
+
+  <circle cx="440" cy="440" r="5" fill="#48C9B0" fill-opacity="0.6"/>
+  <text x="450" y="443" fill="#8892B0" font-size="9" class="t">Desktop 桌面</text>
+
+  <circle cx="620" cy="440" r="5" fill="#1ABC9C" fill-opacity="0.6"/>
+  <text x="630" y="443" fill="#8892B0" font-size="9" class="t">Wide 宽屏</text>
+
+  <!-- Additional responsive notes -->
+  <rect x="40" y="458" width="920" height="28" rx="4" fill="#112240" fill-opacity="0.5" stroke="#1A2D4A" stroke-width="0.3"/>
+  <text x="52" y="476" fill="#8892B0" font-size="9" class="t">Grid Columns:</text>
+  <text x="140" y="476" fill="#CCD6F6" font-size="9" font-weight="500" class="m">4 col</text>
+  <text x="200" y="476" fill="#4A5568" font-size="9" class="m">|</text>
+  <text x="220" y="476" fill="#CCD6F6" font-size="9" font-weight="500" class="m">8 col</text>
+  <text x="280" y="476" fill="#4A5568" font-size="9" class="m">|</text>
+  <text x="300" y="476" fill="#CCD6F6" font-size="9" font-weight="500" class="m">12 col</text>
+  <text x="370" y="476" fill="#4A5568" font-size="9" class="m">|</text>
+  <text x="390" y="476" fill="#CCD6F6" font-size="9" font-weight="500" class="m">12 col</text>
+  <text x="470" y="476" fill="#8892B0" font-size="9" class="t">Gutter:</text>
+  <text x="520" y="476" fill="#CCD6F6" font-size="9" font-weight="500" class="m">16px</text>
+  <text x="570" y="476" fill="#4A5568" font-size="9" class="m">|</text>
+  <text x="590" y="476" fill="#CCD6F6" font-size="9" font-weight="500" class="m">20px</text>
+  <text x="640" y="476" fill="#4A5568" font-size="9" class="m">|</text>
+  <text x="660" y="476" fill="#CCD6F6" font-size="9" font-weight="500" class="m">24px</text>
+  <text x="710" y="476" fill="#4A5568" font-size="9" class="m">|</text>
+  <text x="730" y="476" fill="#CCD6F6" font-size="9" font-weight="500" class="m">24px</text>
+  <text x="790" y="476" fill="#8892B0" font-size="9" class="t">Margin:</text>
+  <text x="840" y="476" fill="#CCD6F6" font-size="9" font-weight="500" class="m">16px &#x2192; 24px &#x2192; 32px &#x2192; 48px</text>
+
+  <!-- Footer -->
+  <text x="40" y="496" fill="#4A5568" font-size="8" class="m">B-End Design System &#xB7; Responsive Specification &#xB7; Breakpoint Definitions</text>
+  <rect x="0" y="498" width="1000" height="2" fill="#00D4AA" opacity="0.2"/>
+</svg>

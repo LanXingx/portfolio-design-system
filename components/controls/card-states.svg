@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;display=swap');
+    </style>
+    <!-- Shadow for hover state -->
+    <filter id="cardHoverShadow" x="-15%" y="-10%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#00D4AA" flood-opacity="0.1"/>
+    </filter>
+    <!-- Glow for selected state -->
+    <filter id="cardSelectedGlow" x="-15%" y="-10%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#00D4AA" flood-opacity="0.18"/>
+    </filter>
+    <!-- Skeleton shimmer gradient -->
+    <linearGradient id="skeletonGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#112240"/>
+      <stop offset="40%" stop-color="#112240"/>
+      <stop offset="50%" stop-color="#1A3355"/>
+      <stop offset="60%" stop-color="#112240"/>
+      <stop offset="100%" stop-color="#112240"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-1 0; 1 0; 1 0" dur="1.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <!-- Image placeholder gradient -->
+    <linearGradient id="imgPlaceholder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#112240"/>
+      <stop offset="100%" stop-color="#1A3A5C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="400" fill="#0A1628"/>
+
+  <!-- Header -->
+  <text x="40" y="22" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#8892B0" font-weight="600" letter-spacing="3">CARD STATES</text>
+  <line x1="40" y1="30" x2="1160" y2="30" stroke="#1E3A5F" stroke-width="0.5"/>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- Card 1: DEFAULT                                 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <g>
+    <rect x="40" y="45" width="260" height="310" rx="16" fill="#1A2D4A" stroke="#1E3A5F" stroke-width="1"/>
+    <!-- Image placeholder -->
+    <rect x="56" y="61" width="228" height="80" rx="8" fill="url(#imgPlaceholder)"/>
+    <text x="170" y="107" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#4A5568" text-anchor="middle">Preview Area</text>
+    <!-- Tag -->
+    <rect x="56" y="155" width="60" height="18" rx="4" fill="rgba(0,212,170,0.12)"/>
+    <text x="86" y="168" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#00D4AA" text-anchor="middle" font-weight="600" letter-spacing="1">PROJECT</text>
+    <!-- Title -->
+    <text x="56" y="198" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="15" fill="#FFFFFF" font-weight="600">项目名称</text>
+    <!-- Description -->
+    <text x="56" y="218" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#8892B0">项目描述信息展示区域</text>
+    <text x="56" y="234" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#8892B0">包含简要说明内容</text>
+    <!-- Skill tags -->
+    <rect x="56" y="255" width="52" height="22" rx="6" fill="#0A1628" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="82" y="270" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#8892B0" text-anchor="middle">React</text>
+    <rect x="116" y="255" width="44" height="22" rx="6" fill="#0A1628" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="138" y="270" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#8892B0" text-anchor="middle">API</text>
+    <rect x="168" y="255" width="64" height="22" rx="6" fill="#0A1628" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="200" y="270" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#8892B0" text-anchor="middle">Node.js</text>
+    <!-- Bottom accent line -->
+    <rect x="56" y="295" width="228" height="1" fill="#1E3A5F" opacity="0.5"/>
+    <text x="56" y="318" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#4A5568">Updated 2h ago</text>
+    <!-- State label -->
+    <text x="170" y="378" font-family="'Courier New', monospace" font-size="11" fill="#8892B0" text-anchor="middle" letter-spacing="1.5">DEFAULT</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- Card 2: HOVER                                   -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <g filter="url(#cardHoverShadow)" transform="translate(0, -4)">
+    <rect x="340" y="45" width="260" height="310" rx="16" fill="#1A2D4A" stroke="#2D5F8A" stroke-width="1"/>
+    <!-- Image placeholder -->
+    <rect x="356" y="61" width="228" height="80" rx="8" fill="url(#imgPlaceholder)"/>
+    <text x="470" y="107" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#4A5568" text-anchor="middle">Preview Area</text>
+    <!-- Tag -->
+    <rect x="356" y="155" width="60" height="18" rx="4" fill="rgba(0,212,170,0.12)"/>
+    <text x="386" y="168" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#00D4AA" text-anchor="middle" font-weight="600" letter-spacing="1">PROJECT</text>
+    <!-- Title -->
+    <text x="356" y="198" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="15" fill="#FFFFFF" font-weight="600">项目名称</text>
+    <!-- Description -->
+    <text x="356" y="218" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#8892B0">项目描述信息展示区域</text>
+    <text x="356" y="234" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#8892B0">包含简要说明内容</text>
+    <!-- Skill tags -->
+    <rect x="356" y="255" width="52" height="22" rx="6" fill="#0A1628" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="382" y="270" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#8892B0" text-anchor="middle">React</text>
+    <rect x="416" y="255" width="44" height="22" rx="6" fill="#0A1628" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="438" y="270" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#8892B0" text-anchor="middle">API</text>
+    <rect x="468" y="255" width="64" height="22" rx="6" fill="#0A1628" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="500" y="270" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#8892B0" text-anchor="middle">Node.js</text>
+    <!-- Bottom accent line -->
+    <rect x="356" y="295" width="228" height="1" fill="#1E3A5F" opacity="0.5"/>
+    <text x="356" y="318" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#4A5568">Updated 2h ago</text>
+  </g>
+  <!-- State label (outside transform group) -->
+  <text x="470" y="378" font-family="'Courier New', monospace" font-size="11" fill="#8892B0" text-anchor="middle" letter-spacing="1.5">HOVER</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- Card 3: SELECTED                                -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <g filter="url(#cardSelectedGlow)">
+    <rect x="640" y="45" width="260" height="310" rx="16" fill="#1A2D4A" stroke="#00D4AA" stroke-width="1"/>
+    <!-- Image placeholder -->
+    <rect x="656" y="61" width="228" height="80" rx="8" fill="url(#imgPlaceholder)"/>
+    <text x="770" y="107" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#4A5568" text-anchor="middle">Preview Area</text>
+    <!-- Tag -->
+    <rect x="656" y="155" width="60" height="18" rx="4" fill="rgba(0,212,170,0.12)"/>
+    <text x="686" y="168" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#00D4AA" text-anchor="middle" font-weight="600" letter-spacing="1">PROJECT</text>
+    <!-- Title -->
+    <text x="656" y="198" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="15" fill="#FFFFFF" font-weight="600">项目名称</text>
+    <!-- Description -->
+    <text x="656" y="218" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#8892B0">项目描述信息展示区域</text>
+    <text x="656" y="234" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#8892B0">包含简要说明内容</text>
+    <!-- Skill tags -->
+    <rect x="656" y="255" width="52" height="22" rx="6" fill="#0A1628" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="682" y="270" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#8892B0" text-anchor="middle">React</text>
+    <rect x="716" y="255" width="44" height="22" rx="6" fill="#0A1628" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="738" y="270" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#8892B0" text-anchor="middle">API</text>
+    <rect x="768" y="255" width="64" height="22" rx="6" fill="#0A1628" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="800" y="270" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#8892B0" text-anchor="middle">Node.js</text>
+    <!-- Bottom accent line -->
+    <rect x="656" y="295" width="228" height="1" fill="#1E3A5F" opacity="0.5"/>
+    <text x="656" y="318" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#4A5568">Updated 2h ago</text>
+    <!-- Checkmark indicator (top-right) -->
+    <circle cx="882" cy="63" r="12" fill="#00D4AA"/>
+    <polyline points="876,63 880,67 888,58" fill="none" stroke="#060E1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- State label -->
+  <text x="770" y="378" font-family="'Courier New', monospace" font-size="11" fill="#8892B0" text-anchor="middle" letter-spacing="1.5">SELECTED</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- Card 4: LOADING                                 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <g>
+    <rect x="940" y="45" width="260" height="310" rx="16" fill="#1A2D4A" stroke="#1E3A5F" stroke-width="1"/>
+    <!-- Skeleton: Image placeholder -->
+    <rect x="956" y="61" width="228" height="80" rx="8" fill="url(#skeletonGrad)"/>
+    <!-- Skeleton: Tag -->
+    <rect x="956" y="155" width="60" height="18" rx="4" fill="url(#skeletonGrad)"/>
+    <!-- Skeleton: Title -->
+    <rect x="956" y="185" width="130" height="16" rx="4" fill="url(#skeletonGrad)"/>
+    <!-- Skeleton: Description line 1 -->
+    <rect x="956" y="212" width="200" height="12" rx="3" fill="url(#skeletonGrad)"/>
+    <!-- Skeleton: Description line 2 -->
+    <rect x="956" y="232" width="150" height="12" rx="3" fill="url(#skeletonGrad)"/>
+    <!-- Skeleton: Tags -->
+    <rect x="956" y="255" width="52" height="22" rx="6" fill="url(#skeletonGrad)"/>
+    <rect x="1016" y="255" width="44" height="22" rx="6" fill="url(#skeletonGrad)"/>
+    <rect x="1068" y="255" width="64" height="22" rx="6" fill="url(#skeletonGrad)"/>
+    <!-- Skeleton: Bottom line -->
+    <rect x="956" y="305" width="90" height="10" rx="3" fill="url(#skeletonGrad)"/>
+  </g>
+  <!-- State label -->
+  <text x="1070" y="378" font-family="'Courier New', monospace" font-size="11" fill="#8892B0" text-anchor="middle" letter-spacing="1.5">LOADING</text>
+
+  <!-- Footer -->
+  <line x1="40" y1="392" x2="1160" y2="392" stroke="#1E3A5F" stroke-width="0.5"/>
+</svg>

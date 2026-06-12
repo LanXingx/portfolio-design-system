@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B端网页设计规范补充 — Portfolio Design System v2.0</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg-deepest: #060E1A;
+    --bg-primary: #0A1628;
+    --bg-secondary: #112240;
+    --bg-card: #1A2D4A;
+    --border: #1E3A5F;
+    --border-strong: #2D5F8A;
+    --accent: #00D4AA;
+    --accent2: #00B4D8;
+    --accent-glow: rgba(0,212,170,0.15);
+    --text: #FFFFFF;
+    --text2: #8892B0;
+    --text3: #4A5568;
+    --success: #00D4AA;
+    --warning: #F5A623;
+    --error: #FF6B6B;
+    --info: #00B4D8;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Inter','Noto Sans SC',sans-serif;
+    background: var(--bg-deepest);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed; left:0; top:0; width:260px; height:100vh;
+    background: var(--bg-primary); border-right:1px solid var(--border);
+    padding: 32px 0; overflow-y: auto; z-index:100;
+  }
+  .sidebar-logo {
+    font-family:'Press Start 2P',monospace; font-size:10px;
+    color: var(--accent); padding:0 24px; margin-bottom:4px; letter-spacing:1px;
+  }
+  .sidebar-subtitle {
+    font-size:11px; color:var(--text3); padding:0 24px; margin-bottom:32px;
+  }
+  .nav-section { margin-bottom:20px; }
+  .nav-section-title {
+    font-size:9px; text-transform:uppercase; letter-spacing:2px;
+    color:var(--text3); padding:0 24px; margin-bottom:6px; font-weight:600;
+  }
+  .nav-item {
+    display:block; padding:6px 24px; color:var(--text2);
+    text-decoration:none; font-size:12px; font-weight:500;
+    transition:all .2s; border-left:2px solid transparent;
+  }
+  .nav-item:hover {
+    color:var(--accent); background:var(--accent-glow);
+    border-left-color:var(--accent);
+  }
+  .nav-item.new { color: var(--warning); }
+  .nav-item.new::after { content:' NEW'; font-size:8px; color:var(--warning); }
+
+  /* Main */
+  .main { margin-left:260px; padding:48px 64px; max-width:1200px; }
+
+  .page-header { margin-bottom:64px; padding-bottom:32px; border-bottom:1px solid var(--border); }
+  .page-title { font-family:'Press Start 2P',monospace; font-size:20px; color:var(--text); margin-bottom:12px; line-height:1.5; }
+  .page-desc { font-size:14px; color:var(--text2); max-width:700px; line-height:1.8; }
+  .page-desc code { background:var(--bg-secondary); color:var(--accent); padding:2px 6px; border-radius:4px; font-family:'JetBrains Mono',monospace; font-size:12px; }
+
+  .badge-new { display:inline-block; font-size:9px; font-weight:700; padding:2px 8px; border-radius:4px; background:rgba(245,166,35,0.15); color:#F5A623; text-transform:uppercase; letter-spacing:1px; vertical-align:middle; margin-left:8px; }
+
+  /* Sections */
+  .section { margin-bottom:72px; }
+  .section-header { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+  .section-number { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent); background:var(--accent-glow); padding:4px 10px; border-radius:4px; font-weight:500; }
+  .section-title { font-size:20px; font-weight:700; color:var(--text); margin-bottom:8px; }
+  .section-desc { font-size:13px; color:var(--text2); margin-bottom:28px; max-width:700px; line-height:1.8; }
+
+  /* Component Showcases */
+  .showcase {
+    background:var(--bg-primary); border:1px solid var(--border);
+    border-radius:16px; padding:32px; margin-bottom:20px;
+  }
+  .showcase-title { font-size:14px; font-weight:600; margin-bottom:4px; }
+  .showcase-desc { font-size:12px; color:var(--text2); margin-bottom:20px; }
+  .showcase-preview {
+    display:flex; gap:20px; flex-wrap:wrap; padding:24px;
+    background:var(--bg-secondary); border-radius:12px; border:1px solid var(--border);
+    margin-bottom:16px; align-items:flex-start;
+  }
+  .showcase-specs {
+    font-size:11px; color:var(--text2); line-height:2;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .showcase-specs code { background:var(--bg-secondary); color:var(--accent); padding:1px 5px; border-radius:3px; font-size:10px; }
+
+  .sub-title { font-size:13px; font-weight:600; color:var(--text2); margin-bottom:14px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+
+  /* Buttons */
+  .btn {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 24px; border-radius:8px; font-size:13px;
+    font-weight:600; cursor:pointer; border:none;
+    font-family:inherit; transition:all .15s;
+  }
+  .btn-primary { background:var(--accent); color:var(--bg-deepest); }
+  .btn-primary:hover { background:#00E8BB; box-shadow:0 0 16px rgba(0,212,170,0.3); }
+  .btn-secondary { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  .btn-ghost { background:transparent; color:var(--text2); border:1px solid var(--border); }
+  .btn-danger { background:var(--error); color:#fff; }
+  .btn-sm { padding:6px 16px; font-size:12px; border-radius:6px; }
+  .btn-lg { padding:14px 32px; font-size:15px; border-radius:10px; }
+  .btn:disabled, .btn.disabled { background:var(--bg-card); color:var(--text3); border:none; cursor:not-allowed; opacity:.6; }
+  .btn.focus-ring { box-shadow:0 0 0 2px var(--bg-primary), 0 0 0 4px var(--accent); }
+
+  /* Inputs */
+  .form-group { margin-bottom:16px; }
+  .form-label { font-size:12px; font-weight:500; color:var(--text2); margin-bottom:6px; display:block; }
+  .form-label .required { color:var(--error); margin-left:2px; }
+  .form-input {
+    width:320px; height:40px; padding:0 14px;
+    background:var(--bg-secondary); border:1px solid var(--border);
+    border-radius:8px; color:var(--text); font-size:14px;
+    font-family:inherit; transition:all .15s;
+  }
+  .form-input:hover { border-color:var(--border-strong); }
+  .form-input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,212,170,0.15); outline:none; }
+  .form-input.error { border-color:var(--error); }
+  .form-input:disabled { background:var(--bg-primary); color:var(--text3); cursor:not-allowed; opacity:.6; }
+  .form-textarea {
+    width:320px; min-height:80px; padding:10px 14px; resize:vertical;
+    background:var(--bg-secondary); border:1px solid var(--border);
+    border-radius:8px; color:var(--text); font-size:14px;
+    font-family:inherit; transition:all .15s; line-height:1.6;
+  }
+  .form-textarea:hover { border-color:var(--border-strong); }
+  .form-textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,212,170,0.15); outline:none; }
+  .form-error { font-size:12px; color:var(--error); margin-top:4px; display:flex; align-items:center; gap:4px; }
+  .form-hint { font-size:11px; color:var(--text3); margin-top:4px; }
+
+  /* Select */
+  .form-select {
+    width:320px; height:40px; padding:0 36px 0 14px;
+    background:var(--bg-secondary); border:1px solid var(--border);
+    border-radius:8px; color:var(--text); font-size:14px;
+    font-family:inherit; appearance:none; transition:all .15s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238892B0' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+  .form-select:hover { border-color:var(--border-strong); }
+  .form-select:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,212,170,0.15); outline:none; }
+
+  /* Toggle */
+  .toggle { position:relative; display:inline-block; width:40px; height:22px; cursor:pointer; }
+  .toggle-track { width:40px; height:22px; border-radius:11px; background:var(--border); transition:background .2s; }
+  .toggle-knob { position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:#fff; transition:transform .2s; }
+  .toggle.on .toggle-track { background:var(--accent); }
+  .toggle.on .toggle-kob { transform:translateX(18px); }
+
+  /* Checkbox */
+  .checkbox-group { display:flex; flex-direction:column; gap:10px; }
+  .checkbox-item { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text2); cursor:pointer; }
+  .checkbox-box {
+    width:18px; height:18px; border-radius:4px; border:1.5px solid var(--border);
+    display:flex; align-items:center; justify-content:center; transition:all .15s; flex-shrink:0;
+  }
+  .checkbox-item.checked .checkbox-box { background:var(--accent); border-color:var(--accent); }
+
+  /* Radio */
+  .radio-group { display:flex; flex-direction:column; gap:10px; }
+  .radio-item { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text2); cursor:pointer; }
+  .radio-circle {
+    width:18px; height:18px; border-radius:50%; border:1.5px solid var(--border);
+    display:flex; align-items:center; justify-content:center; transition:all .15s; flex-shrink:0;
+  }
+  .radio-item.selected .radio-circle { border-color:var(--accent); }
+  .radio-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); display:none; }
+  .radio-item.selected .radio-dot { display:block; }
+
+  /* Tags */
+  .tag {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:4px 12px; border-radius:6px; font-size:12px; font-weight:500;
+  }
+  .tag-dot { width:6px; height:6px; border-radius:50%; }
+  .tag-accent { background:var(--accent-glow); color:var(--accent); }
+  .tag-accent .tag-dot { background:var(--accent); }
+  .tag-info { background:rgba(0,180,216,0.12); color:var(--accent2); }
+  .tag-info .tag-dot { background:var(--accent2); }
+  .tag-warning { background:rgba(245,166,35,0.12); color:var(--warning); }
+  .tag-warning .tag-dot { background:var(--warning); }
+  .tag-error { background:rgba(255,107,107,0.12); color:var(--error); }
+  .tag-error .tag-dot { background:var(--error); }
+  .tag-neutral { background:var(--bg-secondary); color:var(--text2); border:1px solid var(--border); }
+
+  /* Toast */
+  .toast {
+    display:flex; align-items:center; gap:10px; padding:12px 16px;
+    background:var(--bg-card); border-radius:8px; width:340px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.3); font-size:13px;
+  }
+  .toast-success { border-left:3px solid var(--success); }
+  .toast-error { border-left:3px solid var(--error); }
+  .toast-warning { border-left:3px solid var(--warning); }
+  .toast-info { border-left:3px solid var(--info); }
+  .toast-icon { width:20px; height:20px; flex-shrink:0; }
+  .toast-msg { flex:1; color:var(--text); }
+  .toast-close { color:var(--text3); cursor:pointer; font-size:16px; }
+
+  /* Modal */
+  .modal-backdrop {
+    background:rgba(6,14,26,0.7); border-radius:12px; padding:60px 40px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .modal {
+    background:var(--bg-card); border-radius:16px; width:420px;
+    box-shadow:0 16px 48px rgba(0,0,0,0.4); overflow:hidden;
+  }
+  .modal-header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 24px 0; font-size:16px; font-weight:600;
+  }
+  .modal-close { color:var(--text3); font-size:18px; cursor:pointer; }
+  .modal-body { padding:16px 24px; font-size:14px; color:var(--text2); line-height:1.7; }
+  .modal-footer { padding:0 24px 20px; display:flex; justify-content:flex-end; gap:12px; }
+
+  /* Table */
+  .data-table {
+    width:100%; border-collapse:collapse; border-radius:12px;
+    overflow:hidden; border:1px solid var(--border);
+  }
+  .data-table th {
+    background:var(--bg-secondary); color:var(--text2);
+    font-size:12px; font-weight:600; text-align:left;
+    padding:12px 16px; letter-spacing:0.5px; border-bottom:1px solid var(--border);
+  }
+  .data-table td {
+    padding:12px 16px; font-size:13px; border-bottom:1px solid rgba(30,58,95,0.5);
+    color:var(--text);
+  }
+  .data-table tr:hover td { background:var(--bg-secondary); }
+  .data-table .action-link { color:var(--accent); cursor:pointer; font-size:12px; font-weight:500; }
+  .data-table .action-link.danger { color:var(--error); }
+  .status-dot { display:inline-flex; align-items:center; gap:6px; font-size:12px; }
+  .status-dot::before { content:''; width:6px; height:6px; border-radius:50%; }
+  .status-dot.active::before { background:var(--success); }
+  .status-dot.paused::before { background:var(--warning); }
+  .status-dot.done::before { background:var(--accent2); }
+
+  .pagination {
+    display:flex; align-items:center; gap:6px; margin-top:16px; font-size:12px; color:var(--text2);
+  }
+  .page-btn {
+    width:28px; height:28px; display:flex; align-items:center; justify-content:center;
+    border-radius:6px; border:1px solid var(--border); background:transparent;
+    color:var(--text2); font-size:12px; cursor:pointer; font-family:inherit;
+  }
+  .page-btn.active { background:var(--accent); color:var(--bg-deepest); border-color:var(--accent); }
+
+  /* Elevation cards */
+  .elev-grid { display:flex; gap:20px; flex-wrap:wrap; }
+  .elev-card {
+    width:160px; height:140px; background:var(--bg-card); border-radius:12px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  }
+  .elev-label { font-size:12px; font-weight:600; color:var(--text); }
+  .elev-value { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text3); text-align:center; line-height:1.5; }
+  .elev-use { font-size:10px; color:var(--text2); text-align:center; }
+
+  /* Easing curves */
+  .curve-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .curve-card {
+    background:var(--bg-secondary); border:1px solid var(--border);
+    border-radius:12px; padding:20px; text-align:center;
+  }
+  .curve-name { font-size:13px; font-weight:600; margin-top:12px; }
+  .curve-sub { font-size:11px; color:var(--text3); margin-top:2px; font-family:'JetBrains Mono',monospace; }
+  .curve-use { font-size:11px; color:var(--text2); margin-top:6px; }
+
+  /* Duration bars */
+  .dur-row {
+    display:flex; align-items:center; gap:16px; margin-bottom:14px;
+  }
+  .dur-label { width:100px; font-size:12px; font-weight:600; text-align:right; color:var(--text2); }
+  .dur-bar-track { flex:1; height:8px; background:var(--bg-primary); border-radius:4px; overflow:hidden; }
+  .dur-bar-fill { height:100%; border-radius:4px; background:var(--accent); }
+  .dur-val { width:60px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text3); }
+  .dur-use { width:200px; font-size:11px; color:var(--text3); }
+
+  /* Grid demo */
+  .grid-demo {
+    background:var(--bg-secondary); border:1px solid var(--border);
+    border-radius:12px; padding:24px; margin-bottom:16px;
+  }
+  .grid-row { display:flex; gap:12px; margin-bottom:8px; }
+  .grid-col {
+    background:var(--accent-glow); border:1px dashed var(--accent);
+    border-radius:4px; height:36px; display:flex; align-items:center;
+    justify-content:center; font-size:10px; font-weight:600; color:var(--accent);
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  /* Contrast pairs */
+  .contrast-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .contrast-card {
+    padding:16px; border-radius:10px; border:1px solid var(--border);
+  }
+  .contrast-sample { font-size:16px; font-weight:600; margin-bottom:8px; }
+  .contrast-info { font-size:11px; font-family:'JetBrains Mono',monospace; }
+  .contrast-badge {
+    display:inline-block; padding:2px 8px; border-radius:4px;
+    font-size:10px; font-weight:700; margin-top:6px;
+  }
+  .badge-pass { background:rgba(0,212,170,0.15); color:var(--accent); }
+  .badge-fail { background:rgba(255,107,107,0.15); color:var(--error); }
+  .badge-warn { background:rgba(245,166,35,0.15); color:var(--warning); }
+
+  /* Breakpoints */
+  .bp-bar {
+    display:flex; height:40px; border-radius:8px; overflow:hidden;
+    border:1px solid var(--border); margin-bottom:16px;
+  }
+  .bp-seg { display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600; }
+  .bp-info { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .bp-card { background:var(--bg-secondary); border:1px solid var(--border); border-radius:10px; padding:16px; text-align:center; }
+  .bp-name { font-size:13px; font-weight:600; margin-bottom:4px; }
+  .bp-range { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent); margin-bottom:6px; }
+  .bp-detail { font-size:11px; color:var(--text3); line-height:1.6; }
+
+  /* Content guidelines */
+  .rule-card {
+    background:var(--bg-secondary); border:1px solid var(--border);
+    border-radius:10px; padding:16px 20px; margin-bottom:12px;
+  }
+  .rule-title { font-size:13px; font-weight:600; margin-bottom:6px; }
+  .rule-good { color:var(--accent); font-size:12px; margin-bottom:4px; }
+  .rule-bad { color:var(--error); font-size:12px; }
+  .rule-example {
+    background:var(--bg-primary); border-radius:6px; padding:8px 12px;
+    font-family:'JetBrains Mono',monospace; font-size:12px; margin-top:8px;
+    color:var(--text2);
+  }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+  .divider { height:1px; background:var(--border); margin:40px 0; }
+
+  @media (max-width:900px) {
+    .sidebar { display:none; }
+    .main { margin-left:0; padding:24px; }
+    .two-col, .three-col { grid-template-columns:1fr; }
+    .contrast-grid { grid-template-columns:1fr; }
+    .curve-grid { grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">B-END SPEC</div>
+  <div class="sidebar-subtitle">B端补充规范 v2.0</div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">交互与动效</div>
+    <a class="nav-item new" href="#interactive">Interactive States / 交互状态</a>
+    <a class="nav-item new" href="#motion">Motion / 动效规范</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">视觉基础</div>
+    <a class="nav-item new" href="#icons">Icons / 图标系统</a>
+    <a class="nav-item new" href="#grid">Grid / 栅格系统</a>
+    <a class="nav-item new" href="#elevation">Elevation / 阴影层级</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">B端组件</div>
+    <a class="nav-item new" href="#forms">Forms / 表单组件</a>
+    <a class="nav-item new" href="#tables">Tables / 数据表格</a>
+    <a class="nav-item new" href="#feedback">Feedback / 反馈组件</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">规范与指南</div>
+    <a class="nav-item new" href="#accessibility">Accessibility / 无障碍</a>
+    <a class="nav-item new" href="#responsive">Responsive / 响应式</a>
+    <a class="nav-item new" href="#content">Content / 内容规范</a>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <div class="page-header">
+    <div class="page-title">B-End Web<br>Design Spec v2.0</div>
+    <p class="page-desc">
+      基于作品集封面视觉语言，按 B 端网页标准补充的完整设计规范。涵盖交互状态、动效、图标系统、
+      栅格布局、阴影层级、表单组件、数据表格、反馈组件、无障碍、响应式和内容规范。
+      所有新增内容均标注 <span class="badge-new">NEW</span>。
+    </p>
+  </div>
+
+  <!-- ===================== 1. INTERACTIVE STATES ===================== -->
+  <section class="section" id="interactive">
+    <div class="section-header"><span class="section-number">01</span></div>
+    <h2 class="section-title">Interactive States / 交互状态 <span class="badge-new">NEW</span></h2>
+    <p class="section-desc">
+      所有可交互元素都需要定义完整的状态样式，确保用户能清晰感知当前操作反馈。
+      状态切换使用 <code>transition: all 150ms ease</code> 保证流畅。
+    </p>
+
+    <div class="showcase">
+      <div class="showcase-title">Button States / 按钮状态</div>
+      <div class="showcase-desc">按钮的五种标准状态：Default → Hover → Active → Focus → Disabled</div>
+      <div class="showcase-preview" style="flex-direction:column;gap:16px;">
+        <div style="display:flex;gap:16px;align-items:center;">
+          <span style="width:80px;font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;">Default</span>
+          <button class="btn btn-primary">查看项目 →</button>
+          <button class="btn btn-secondary">了解更多</button>
+          <button class="btn btn-ghost">取消</button>
+        </div>
+        <div style="display:flex;gap:16px;align-items:center;">
+          <span style="width:80px;font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;">Hover</span>
+          <button class="btn btn-primary" style="background:#00E8BB;box-shadow:0 0 16px rgba(0,212,170,0.3);">查看项目 →</button>
+          <button class="btn btn-secondary" style="background:rgba(0,212,170,0.08);">了解更多</button>
+          <button class="btn btn-ghost" style="border-color:var(--border-strong);color:var(--text);">取消</button>
+        </div>
+        <div style="display:flex;gap:16px;align-items:center;">
+          <span style="width:80px;font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;">Active</span>
+          <button class="btn btn-primary" style="background:#00B894;">查看项目 →</button>
+          <button class="btn btn-secondary" style="background:rgba(0,212,170,0.15);">了解更多</button>
+          <button class="btn btn-ghost" style="background:var(--bg-secondary);">取消</button>
+        </div>
+        <div style="display:flex;gap:16px;align-items:center;">
+          <span style="width:80px;font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;">Focus</span>
+          <button class="btn btn-primary focus-ring">查看项目 →</button>
+          <button class="btn btn-secondary focus-ring">了解更多</button>
+          <button class="btn btn-ghost focus-ring">取消</button>
+        </div>
+        <div style="display:flex;gap:16px;align-items:center;">
+          <span style="width:80px;font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;">Disabled</span>
+          <button class="btn disabled">查看项目 →</button>
+          <button class="btn disabled">了解更多</button>
+          <button class="btn disabled">取消</button>
+        </div>
+      </div>
+      <div class="showcase-specs">
+        hover: <code>bg 提亮 + glow shadow</code> | active: <code>bg 压暗</code> | focus: <code>2px outline ring</code> | disabled: <code>opacity:0.6 + cursor:not-allowed</code>
+      </div>
+    </div>
+
+    <div class="showcase">
+      <div class="showcase-title">Input States / 输入框状态</div>
+      <div class="showcase-desc">输入框的四种标准状态</div>
+      <div class="showcase-preview" style="flex-direction:column;gap:20px;">
+        <div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:6px;font-family:'JetBrains Mono',monospace;">Default</div>
+          <input class="form-input" type="text" placeholder="请输入项目名称" readonly>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:6px;font-family:'JetBrains Mono',monospace;">Hover</div>
+          <input class="form-input" type="text" placeholder="请输入项目名称" style="border-color:var(--border-strong);" readonly>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:6px;font-family:'JetBrains Mono',monospace;">Focus</div>
+          <input class="form-input" type="text" placeholder="请输入项目名称" style="border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,170,0.15);" readonly>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:6px;font-family:'JetBrains Mono',monospace;">Error</div>
+          <input class="form-input error" type="text" value="无效输入" readonly>
+          <div class="form-error">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            请填写必填字段
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:6px;font-family:'JetBrains Mono',monospace;">Disabled</div>
+          <input class="form-input" type="text" placeholder="不可编辑" disabled>
+        </div>
+      </div>
+      <div class="showcase-specs">
+        default: <code>border: #1E3A5F</code> | hover: <code>border: #2D5F8A</code> | focus: <code>border: #00D4AA + glow</code> | error: <code>border: #FF6B6B</code>
+      </div>
+    </div>
+
+    <div class="showcase">
+      <div class="showcase-title">Card States / 卡片状态</div>
+      <div class="showcase-desc">卡片的交互状态变体</div>
+      <div class="showcase-preview" style="gap:24px;">
+        <div style="width:220px;background:var(--bg-card);border-radius:12px;padding:20px;border:1px solid var(--border);">
+          <div style="font-size:10px;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;font-weight:600;">PROJECT</div>
+          <div style="font-size:15px;font-weight:700;margin-bottom:6px;">默认状态</div>
+          <div style="font-size:12px;color:var(--text2);">Default border, no shadow</div>
+        </div>
+        <div style="width:220px;background:var(--bg-card);border-radius:12px;padding:20px;border:1px solid var(--border-strong);box-shadow:0 8px 24px rgba(0,212,170,0.1);transform:translateY(-4px);">
+          <div style="font-size:10px;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;font-weight:600;">PROJECT</div>
+          <div style="font-size:15px;font-weight:700;margin-bottom:6px;">悬浮状态</div>
+          <div style="font-size:12px;color:var(--text2);">Hover: border亮 + glow + 上移4px</div>
+        </div>
+        <div style="width:220px;background:var(--bg-card);border-radius:12px;padding:20px;border:2px solid var(--accent);position:relative;">
+          <div style="position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#060E1A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div style="font-size:10px;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;font-weight:600;">PROJECT</div>
+          <div style="font-size:15px;font-weight:700;margin-bottom:6px;">选中状态</div>
+          <div style="font-size:12px;color:var(--text2);">Selected: accent border + check</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 2. MOTION ===================== -->
+  <section class="section" id="motion">
+    <div class="section-header"><span class="section-number">02</span></div>
+    <h2 class="section-title">Motion / 动效规范 <span class="badge-new">NEW</span></h2>
+    <p class="section-desc">
+      动效为界面注入生命力，同时提供操作反馈。统一的缓动曲线和时长体系确保体验一致性。
+      在 Figma 中可通过 Smart Animate 实现对应效果。
+    </p>
+
+    <h3 class="sub-title">Easing Curves / 缓动曲线</h3>
+    <div class="curve-grid" style="margin-bottom:32px;">
+      <div class="curve-card">
+        <svg width="120" height="100" viewBox="0 0 120 100">
+          <line x1="10" y1="90" x2="110" y2="90" stroke="#1E3A5F" stroke-width="0.5"/>
+          <line x1="10" y1="10" x2="10" y2="90" stroke="#1E3A5F" stroke-width="0.5"/>
+          <path d="M10,90 C58,90 110,50 110,10" fill="none" stroke="#00D4AA" stroke-width="2"/>
+        </svg>
+        <div class="curve-name">Fast Out / 快速出</div>
+        <div class="curve-sub">cubic-bezier(0.4,0,1,1)</div>
+        <div class="curve-use">元素退出、收起</div>
+      </div>
+      <div class="curve-card">
+        <svg width="120" height="100" viewBox="0 0 120 100">
+          <line x1="10" y1="90" x2="110" y2="90" stroke="#1E3A5F" stroke-width="0.5"/>
+          <line x1="10" y1="10" x2="10" y2="90" stroke="#1E3A5F" stroke-width="0.5"/>
+          <path d="M10,90 C50,90 30,10 110,10" fill="none" stroke="#00D4AA" stroke-width="2"/>
+        </svg>
+        <div class="curve-name">Standard / 标准</div>
+        <div class="curve-sub">cubic-bezier(0.4,0,0.2,1)</div>
+        <div class="curve-use">通用过渡</div>
+      </div>
+      <div class="curve-card">
+        <svg width="120" height="100" viewBox="0 0 120 100">
+          <line x1="10" y1="90" x2="110" y2="90" stroke="#1E3A5F" stroke-width="0.5"/>
+          <line x1="10" y1="10" x2="10" y2="90" stroke="#1E3A5F" stroke-width="0.5"/>
+          <path d="M10,90 C10,50 30,10 110,10" fill="none" stroke="#00B4D8" stroke-width="2"/>
+        </svg>
+        <div class="curve-name">Decelerate / 减速</div>
+        <div class="curve-sub">cubic-bezier(0,0,0.2,1)</div>
+        <div class="curve-use">元素进入、展开</div>
+      </div>
+      <div class="curve-card">
+        <svg width="120" height="100" viewBox="0 0 120 100">
+          <line x1="10" y1="90" x2="110" y2="90" stroke="#1E3A5F" stroke-width="0.5"/>
+          <line x1="10" y1="10" x2="10" y2="90" stroke="#1E3A5F" stroke-width="0.5"/>
+          <path d="M10,90 C44,-6 78,10 110,10" fill="none" stroke="#F5A623" stroke-width="2"/>
+          <line x1="10" y1="10" x2="110" y2="10" stroke="#1E3A5F" stroke-width="0.5" stroke-dasharray="3 3"/>
+        </svg>
+        <div class="curve-name">Spring / 弹性</div>
+        <div class="curve-sub">cubic-bezier(0.34,1.56,0.64,1)</div>
+        <div class="curve-use">弹窗、浮动元素（过冲回弹）</div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Duration Scale / 时长阶梯</h3>
+    <div style="margin-bottom:32px;">
+      <div class="dur-row">
+        <div class="dur-label">Instant 即时</div>
+        <div class="dur-bar-track"><div class="dur-bar-fill" style="width:12%;background:var(--accent);"></div></div>
+        <div class="dur-val">100ms</div>
+        <div class="dur-use">按钮反馈、开关切换</div>
+      </div>
+      <div class="dur-row">
+        <div class="dur-label">Fast 快速</div>
+        <div class="dur-bar-track"><div class="dur-bar-fill" style="width:20%;background:var(--accent);"></div></div>
+        <div class="dur-val">150ms</div>
+        <div class="dur-use">hover变色、tooltip出现</div>
+      </div>
+      <div class="dur-row">
+        <div class="dur-label">Normal 标准</div>
+        <div class="dur-bar-track"><div class="dur-bar-fill" style="width:30%;background:var(--accent);"></div></div>
+        <div class="dur-val">200ms</div>
+        <div class="dur-use">面板展开、下拉菜单</div>
+      </div>
+      <div class="dur-row">
+        <div class="dur-label">Slow 慢速</div>
+        <div class="dur-bar-track"><div class="dur-bar-fill" style="width:50%;background:var(--accent2);"></div></div>
+        <div class="dur-val">300ms</div>
+        <div class="dur-use">页面过渡、弹窗出现</div>
+      </div>
+      <div class="dur-row">
+        <div class="dur-label">Deliberate 缓慢</div>
+        <div class="dur-bar-track"><div class="dur-bar-fill" style="width:80%;background:var(--accent2);"></div></div>
+        <div class="dur-val">500ms</div>
+        <div class="dur-use">大区域动画、骨架屏</div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Common Transitions / 常用过渡模式</h3>
+    <div class="three-col">
+      <div class="showcase" style="margin:0;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Fade 淡入淡出</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text2);line-height:1.8;">
+          opacity: 0 → 1<br>
+          duration: 200ms<br>
+          easing: standard
+        </div>
+      </div>
+      <div class="showcase" style="margin:0;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Slide 滑入滑出</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text2);line-height:1.8;">
+          translateX/Y: offset → 0<br>
+          duration: 250ms<br>
+          easing: decelerate
+        </div>
+      </div>
+      <div class="showcase" style="margin:0;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Scale 缩放</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text2);line-height:1.8;">
+          scale: 0.95 → 1<br>
+          duration: 200ms<br>
+          easing: spring
+        </div>
+      </div>
+      <div class="showcase" style="margin:0;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Expand 展开折叠</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text2);line-height:1.8;">
+          height: 0 → auto<br>
+          duration: 250ms<br>
+          easing: decelerate
+        </div>
+      </div>
+      <div class="showcase" style="margin:0;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Color 颜色过渡</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text2);line-height:1.8;">
+          background-color transition<br>
+          duration: 150ms<br>
+          easing: standard
+        </div>
+      </div>
+      <div class="showcase" style="margin:0;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Shadow 阴影过渡</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text2);line-height:1.8;">
+          box-shadow transition<br>
+          duration: 200ms<br>
+          easing: standard
+        </div>
+      </div>
+    </div>
+
+    <div class="showcase" style="margin-top:20px;">
+      <div class="showcase-title">Reduced Motion / 减少动画</div>
+      <div class="showcase-desc">
+        尊重用户的系统偏好。当用户开启"减少动态效果"时，所有动画时长应设为 <code>0ms</code> 或仅保留必要的 opacity 过渡。
+        在 CSS 中通过 <code>@media (prefers-reduced-motion: reduce)</code> 实现。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. ICONS ===================== -->
+  <section class="section" id="icons">
+    <div class="section-header"><span class="section-number">03</span></div>
+    <h2 class="section-title">Icons / 图标系统 <span class="badge-new">NEW</span></h2>
+    <p class="section-desc">
+      推荐使用 <code>Lucide Icons</code>（lucide.dev），开源免费、风格统一、提供 Figma 组件库。
+      图标采用描边（stroke）风格，统一 1.5px 描边宽度、圆角线帽。
+    </p>
+
+    <h3 class="sub-title">Size Scale / 尺寸阶梯</h3>
+    <div class="showcase">
+      <div class="showcase-preview" style="align-items:flex-end;gap:32px;">
+        <div style="text-align:center;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <div style="font-size:11px;color:var(--text2);margin-top:8px;">12px / xs</div>
+          <div style="font-size:10px;color:var(--text3);">辅助标记</div>
+        </div>
+        <div style="text-align:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <div style="font-size:11px;color:var(--text2);margin-top:8px;">16px / sm</div>
+          <div style="font-size:10px;color:var(--text3);">列表/表格</div>
+        </div>
+        <div style="text-align:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <div style="font-size:11px;color:var(--text2);margin-top:8px;">20px / md</div>
+          <div style="font-size:10px;color:var(--text3);">导航/按钮</div>
+        </div>
+        <div style="text-align:center;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <div style="font-size:11px;color:var(--text2);margin-top:8px;">24px / lg</div>
+          <div style="font-size:10px;color:var(--text3);">侧边栏/标题</div>
+        </div>
+        <div style="text-align:center;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <div style="font-size:11px;color:var(--text2);margin-top:8px;">32px / xl</div>
+          <div style="font-size:10px;color:var(--text3);">空状态/大图标</div>
+        </div>
+      </div>
+      <div class="showcase-specs">
+        推荐图标库：<code>Lucide Icons</code> (lucide.dev)<br>
+        描边宽度：<code>1.5px</code> (stroke-linecap: round, stroke-linejoin: round)<br>
+        默认颜色：<code>#8892B0</code> (text-secondary) | 激活色：<code>#00D4AA</code> (accent)
+      </div>
+    </div>
+
+    <h3 class="sub-title">Common Icons / 常用图标集</h3>
+    <div class="showcase">
+      <div class="showcase-preview" style="flex-wrap:wrap;gap:6px;">
+        <!-- Navigation -->
+        <div style="width:100%;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;font-weight:600;">Navigation / 导航</div>
+        <div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">home</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">search</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">menu</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">chevron-right</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">chevron-down</div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div style="width:100%;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;font-weight:600;">Actions / 操作</div>
+        <div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">plus</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">edit</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">trash</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">download</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">upload</div>
+          </div>
+        </div>
+
+        <!-- Status -->
+        <div style="width:100%;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;font-weight:600;">Status / 状态</div>
+        <div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">check-circle</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">x-circle</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">alert-triangle</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">info-circle</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">clock</div>
+          </div>
+        </div>
+
+        <!-- Data -->
+        <div style="width:100%;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;font-weight:600;">Data / 数据</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">bar-chart</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">filter</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">trending-up</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">globe</div>
+          </div>
+          <div style="text-align:center;width:60px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <div style="font-size:9px;color:var(--text3);margin-top:4px;">grid</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Usage Rules / 使用规则</h3>
+    <div class="two-col">
+      <div class="showcase" style="margin:0;border-left:3px solid var(--accent);">
+        <div style="font-size:12px;color:var(--accent);font-weight:600;margin-bottom:10px;">&#10003; DO / 正确做法</div>
+        <div style="font-size:12px;color:var(--text2);line-height:2;">
+          图标与文字间距 <code>8px</code><br>
+          图标与文字垂直居中对齐<br>
+          默认色 <code>#8892B0</code>，激活/强调用 <code>#00D4AA</code><br>
+          可点击图标放入 <code>32×32</code> 容器中<br>
+          使用统一的 Lucide 图标库
+        </div>
+      </div>
+      <div class="showcase" style="margin:0;border-left:3px solid var(--error);">
+        <div style="font-size:12px;color:var(--error);font-weight:600;margin-bottom:10px;">&#10007; DON'T / 避免</div>
+        <div style="font-size:12px;color:var(--text2);line-height:2;">
+          图标紧贴文字无间距<br>
+          图标与文字不对齐<br>
+          混用多种图标风格（线性+填充）<br>
+          随意修改图标颜色（避免彩虹色）<br>
+          混用不同图标库
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. GRID SYSTEM ===================== -->
+  <section class="section" id="grid">
+    <div class="section-header"><span class="section-number">04</span></div>
+    <h2 class="section-title">Grid / 栅格系统 <span class="badge-new">NEW</span></h2>
+    <p class="section-desc">
+      基于 12 栏栅格系统，栏间距 <code>24px</code>，页面边距 <code>48px</code>。
+      在 1920px 画板下，内容区宽度为 <code>1824px</code>。
+    </p>
+
+    <div class="showcase">
+      <div class="showcase-title">12-Column Grid / 十二栏栅格</div>
+      <div class="showcase-preview" style="flex-direction:column;gap:10px;">
+        <div class="grid-row">
+          <div class="grid-col" style="flex:1;">1</div><div class="grid-col" style="flex:1;">2</div>
+          <div class="grid-col" style="flex:1;">3</div><div class="grid-col" style="flex:1;">4</div>
+          <div class="grid-col" style="flex:1;">5</div><div class="grid-col" style="flex:1;">6</div>
+          <div class="grid-col" style="flex:1;">7</div><div class="grid-col" style="flex:1;">8</div>
+          <div class="grid-col" style="flex:1;">9</div><div class="grid-col" style="flex:1;">10</div>
+          <div class="grid-col" style="flex:1;">11</div><div class="grid-col" style="flex:1;">12</div>
+        </div>
+      </div>
+      <div class="showcase-specs">
+        Columns: <code>12</code> | Gutter: <code>24px</code> | Margin: <code>48px</code> | Content Width: <code>1824px</code> (at 1920px)
+      </div>
+    </div>
+
+    <h3 class="sub-title">Common Spans / 常用跨度</h3>
+    <div class="showcase">
+      <div class="showcase-preview" style="flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="width:60px;font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;text-align:right;">col-3</span>
+          <div style="width:25%;background:var(--accent-glow);border:1px dashed var(--accent);border-radius:4px;height:28px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--accent);font-weight:600;">25% 侧边栏</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="width:60px;font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;text-align:right;">col-4</span>
+          <div style="width:33.33%;background:rgba(0,180,216,0.1);border:1px dashed var(--accent2);border-radius:4px;height:28px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--accent2);font-weight:600;">33% 三列卡片</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="width:60px;font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;text-align:right;">col-6</span>
+          <div style="width:50%;background:rgba(245,166,35,0.1);border:1px dashed var(--warning);border-radius:4px;height:28px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--warning);font-weight:600;">50% 半宽</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="width:60px;font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;text-align:right;">col-8</span>
+          <div style="width:66.66%;background:var(--accent-glow);border:1px dashed var(--accent);border-radius:4px;height:28px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--accent);font-weight:600;">67% 主内容区</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="width:60px;font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;text-align:right;">col-9</span>
+          <div style="width:75%;background:rgba(0,180,216,0.1);border:1px dashed var(--accent2);border-radius:4px;height:28px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--accent2);font-weight:600;">75% 内容+侧栏</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="width:60px;font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;text-align:right;">col-12</span>
+          <div style="width:100%;background:rgba(245,166,35,0.1);border:1px dashed var(--warning);border-radius:4px;height:28px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--warning);font-weight:600;">100% 满宽</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">B-End Layout Patterns / B端常见布局模式</h3>
+    <div class="three-col">
+      <div class="showcase" style="margin:0;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:12px;">经典管理后台</div>
+        <div style="display:flex;gap:8px;height:80px;">
+          <div style="width:25%;background:var(--accent-glow);border:1px dashed var(--accent);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--accent);">侧栏 col-3</div>
+          <div style="width:75%;background:rgba(0,180,216,0.08);border:1px dashed var(--accent2);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--accent2);">内容 col-9</div>
+        </div>
+      </div>
+      <div class="showcase" style="margin:0;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:12px;">数据看板</div>
+        <div style="display:flex;gap:8px;height:80px;">
+          <div style="flex:1;background:var(--accent-glow);border:1px dashed var(--accent);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--accent);">col-4</div>
+          <div style="flex:1;background:rgba(0,180,216,0.08);border:1px dashed var(--accent2);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--accent2);">col-4</div>
+          <div style="flex:1;background:rgba(245,166,35,0.08);border:1px dashed var(--warning);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--warning);">col-4</div>
+        </div>
+      </div>
+      <div class="showcase" style="margin:0;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:12px;">详情页</div>
+        <div style="display:flex;gap:8px;height:80px;">
+          <div style="width:67%;background:var(--accent-glow);border:1px dashed var(--accent);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--accent);">主内容 col-8</div>
+          <div style="width:33%;background:rgba(0,180,216,0.08);border:1px dashed var(--accent2);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--accent2);">信息 col-4</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. ELEVATION ===================== -->
+  <section class="section" id="elevation">
+    <div class="section-header"><span class="section-number">05</span></div>
+    <h2 class="section-title">Elevation / 阴影层级 <span class="badge-new">NEW</span></h2>
+    <p class="section-desc">
+      五级阴影体系，从平面到最高层，明确每种浮层元素应该使用哪个层级。
+      深色模式下阴影以黑色半透明实现；浅色模式下阴影更轻，可搭配边框辅助层级感知。
+    </p>
+
+    <div class="elev-grid" style="margin-bottom:24px;">
+      <div class="elev-card" style="box-shadow:none;border:1px solid var(--border);">
+        <div class="elev-label">E0 Flat</div>
+        <div class="elev-value">none</div>
+        <div class="elev-use">内嵌元素</div>
+      </div>
+      <div class="elev-card" style="box-shadow:0 1px 3px rgba(0,0,0,0.2);">
+        <div class="elev-label">E1 Low</div>
+        <div class="elev-value">0 1px 3px<br>rgba(0,0,0,0.2)</div>
+        <div class="elev-use">表格行/列表项</div>
+      </div>
+      <div class="elev-card" style="box-shadow:0 4px 12px rgba(0,0,0,0.25);">
+        <div class="elev-label">E2 Medium</div>
+        <div class="elev-value">0 4px 12px<br>rgba(0,0,0,0.25)</div>
+        <div class="elev-use">卡片/面板</div>
+      </div>
+      <div class="elev-card" style="box-shadow:0 8px 24px rgba(0,0,0,0.3);">
+        <div class="elev-label">E3 High</div>
+        <div class="elev-value">0 8px 24px<br>rgba(0,0,0,0.3)</div>
+        <div class="elev-use">下拉/弹出面板</div>
+      </div>
+      <div class="elev-card" style="box-shadow:0 16px 48px rgba(0,0,0,0.4);">
+        <div class="elev-label">E4 Highest</div>
+        <div class="elev-value">0 16px 48px<br>rgba(0,0,0,0.4)</div>
+        <div class="elev-use">模态弹窗/通知</div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Z-Index Scale / 层叠顺序</h3>
+    <div class="showcase">
+      <div class="showcase-preview" style="gap:12px;">
+        <div style="flex:1;background:var(--bg-card);border-radius:8px;padding:12px 16px;text-align:center;border:1px solid var(--border);">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--accent);">0</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px;">Base 基础层</div>
+        </div>
+        <div style="flex:1;background:var(--bg-card);border-radius:8px;padding:12px 16px;text-align:center;border:1px solid var(--border);">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--accent);">10</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px;">Dropdown 下拉</div>
+        </div>
+        <div style="flex:1;background:var(--bg-card);border-radius:8px;padding:12px 16px;text-align:center;border:1px solid var(--border);">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--accent);">20</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px;">Modal 弹窗</div>
+        </div>
+        <div style="flex:1;background:var(--bg-card);border-radius:8px;padding:12px 16px;text-align:center;border:1px solid var(--border);">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--accent);">30</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px;">Tooltip 提示</div>
+        </div>
+        <div style="flex:1;background:var(--bg-card);border-radius:8px;padding:12px 16px;text-align:center;border:1px solid var(--border);">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--accent);">40</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px;">Toast 通知</div>
+        </div>
+        <div style="flex:1;background:var(--bg-card);border-radius:8px;padding:12px 16px;text-align:center;border:1px solid var(--border);">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--error);">50</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px;">Overlay 遮罩</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. FORMS ===================== -->
+  <section class="section" id="forms">
+    <div class="section-header"><span class="section-number">06</span></div>
+    <h2 class="section-title">Forms / 表单组件 <span class="badge-new">NEW</span></h2>
+    <p class="section-desc">
+      B 端产品中最常用的交互组件集合。所有表单组件遵循统一的尺寸、颜色和状态规范。
+      输入框标准高度 <code>40px</code>，圆角 <code>8px</code>，背景 <code>#112240</code>。
+    </p>
+
+    <div class="two-col">
+      <div class="showcase" style="margin:0;">
+        <div class="showcase-title">Text Input / 文本输入</div>
+        <div style="margin-top:12px;">
+          <div class="form-group">
+            <label class="form-label">项目名称 <span class="required">*</span></label>
+            <input class="form-input" type="text" placeholder="请输入项目名称">
+          </div>
+          <div class="form-group">
+            <label class="form-label">项目描述</label>
+            <textarea class="form-textarea" placeholder="请输入项目描述（选填）"></textarea>
+            <div class="form-hint">最多 200 个字符</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase" style="margin:0;">
+        <div class="showcase-title">Select / 下拉选择</div>
+        <div style="margin-top:12px;">
+          <div class="form-group">
+            <label class="form-label">项目类型</label>
+            <select class="form-select">
+              <option>UI/UX 设计</option>
+              <option>AIGC</option>
+              <option>数据可视化</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">搜索</label>
+            <div style="position:relative;">
+              <input class="form-input" type="text" placeholder="搜索项目..." style="padding-left:36px;">
+              <svg style="position:absolute;left:12px;top:50%;transform:translateY(-50%);" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A5568" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:20px;">
+      <div class="showcase" style="margin:0;">
+        <div class="showcase-title">Toggle / 开关</div>
+        <div style="display:flex;gap:24px;align-items:center;margin-top:12px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="toggle">
+              <div class="toggle-track"></div>
+              <div class="toggle-knob"></div>
+            </div>
+            <span style="font-size:13px;color:var(--text2);">OFF</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="toggle on">
+              <div class="toggle-track"></div>
+              <div class="toggle-knob" style="transform:translateX(18px);"></div>
+            </div>
+            <span style="font-size:13px;color:var(--text2);">ON</span>
+          </div>
+        </div>
+        <div class="showcase-specs" style="margin-top:12px;">
+          Track: <code>40×22px</code> | Knob: <code>18px</code> | ON: <code>#00D4AA</code> | OFF: <code>#1E3A5F</code>
+        </div>
+      </div>
+
+      <div class="showcase" style="margin:0;">
+        <div class="showcase-title">Checkbox & Radio / 复选与单选</div>
+        <div style="display:flex;gap:32px;margin-top:12px;">
+          <div class="checkbox-group">
+            <div class="checkbox-item checked">
+              <div class="checkbox-box">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#060E1A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              UI/UX 设计
+            </div>
+            <div class="checkbox-item checked">
+              <div class="checkbox-box">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#060E1A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              AIGC
+            </div>
+            <div class="checkbox-item">
+              <div class="checkbox-box"></div>
+              数据可视化
+            </div>
+          </div>
+          <div class="radio-group">
+            <div class="radio-item selected">
+              <div class="radio-circle"><div class="radio-dot"></div></div>
+              个人项目
+            </div>
+            <div class="radio-item">
+              <div class="radio-circle"><div class="radio-dot"></div></div>
+              团队项目
+            </div>
+            <div class="radio-item">
+              <div class="radio-circle"><div class="radio-dot"></div></div>
+              商业项目
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. TABLES ===================== -->
+  <section class="section" id="tables">
+    <div class="section-header"><span class="section-number">07</span></div>
+    <h2 class="section-title">Tables / 数据表格 <span class="badge-new">NEW</span></h2>
+    <p class="section-desc">
+      B 端最核心的数据展示组件。表格行高 <code>48px</code>，表头背景 <code>#112240</code>，
+      行间使用半透明分隔线。支持 hover 行高亮。
+    </p>
+
+    <div class="showcase">
+      <div class="showcase-preview" style="padding:0;overflow:hidden;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>项目名称</th>
+              <th>类型</th>
+              <th>状态</th>
+              <th>更新时间</th>
+              <th style="width:120px;">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:600;">Design System</td>
+              <td><span class="tag tag-accent" style="padding:2px 8px;font-size:11px;">UI/UX</span></td>
+              <td><span class="status-dot active">进行中</span></td>
+              <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text2);">2024-08-15</td>
+              <td><span class="action-link">编辑</span>&nbsp;&nbsp;<span class="action-link danger">删除</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;">Data Dashboard</td>
+              <td><span class="tag tag-info" style="padding:2px 8px;font-size:11px;">数据可视化</span></td>
+              <td><span class="status-dot active">进行中</span></td>
+              <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text2);">2024-07-22</td>
+              <td><span class="action-link">编辑</span>&nbsp;&nbsp;<span class="action-link danger">删除</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;">AI Tools</td>
+              <td><span class="tag tag-accent" style="padding:2px 8px;font-size:11px;">AIGC</span></td>
+              <td><span class="status-dot done">已完成</span></td>
+              <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text2);">2024-06-10</td>
+              <td><span class="action-link">编辑</span>&nbsp;&nbsp;<span class="action-link danger">删除</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;">Mobile App</td>
+              <td><span class="tag tag-accent" style="padding:2px 8px;font-size:11px;">UI/UX</span></td>
+              <td><span class="status-dot paused">暂停</span></td>
+              <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text2);">2024-05-03</td>
+              <td><span class="action-link">编辑</span>&nbsp;&nbsp;<span class="action-link danger">删除</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <span>共 24 条</span>
+        <span style="flex:1;"></span>
+        <button class="page-btn">&lt;</button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <span style="color:var(--text3);">...</span>
+        <button class="page-btn">8</button>
+        <button class="page-btn">&gt;</button>
+      </div>
+      <div class="showcase-specs" style="margin-top:16px;">
+        Row Height: <code>48px</code> | Header BG: <code>#112240</code> | Divider: <code>rgba(30,58,95,0.5)</code><br>
+        Hover Row: <code>bg: #112240</code> | Action Links: <code>#00D4AA</code> / Danger: <code>#FF6B6B</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 8. FEEDBACK ===================== -->
+  <section class="section" id="feedback">
+    <div class="section-header"><span class="section-number">08</span></div>
+    <h2 class="section-title">Feedback / 反馈组件 <span class="badge-new">NEW</span></h2>
+    <p class="section-desc">
+      反馈组件用于向用户传达操作结果和系统状态。包含 Toast 轻提示、Modal 模态弹窗和 Empty State 空状态。
+    </p>
+
+    <h3 class="sub-title">Toast / 轻提示</h3>
+    <div class="showcase">
+      <div class="showcase-preview" style="flex-direction:column;gap:12px;">
+        <div class="toast toast-success">
+          <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span class="toast-msg">保存成功</span>
+          <span class="toast-close">&times;</span>
+        </div>
+        <div class="toast toast-error">
+          <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          <span class="toast-msg">操作失败，请重试</span>
+          <span class="toast-close">&times;</span>
+        </div>
+        <div class="toast toast-warning">
+          <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="toast-msg">数据已过期，请刷新</span>
+          <span class="toast-close">&times;</span>
+        </div>
+        <div class="toast toast-info">
+          <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span class="toast-msg">新版本已发布</span>
+          <span class="toast-close">&times;</span>
+        </div>
+      </div>
+      <div class="showcase-specs">
+        尺寸: <code>340 × 44px</code> | 圆角: <code>8px</code> | 左边框: <code>3px</code> | 阴影: <code>E3</code><br>
+        出现动画: <code>slide-in-right, 300ms, decelerate</code> | 自动消失: <code>3000ms</code>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Modal / 模态弹窗</h3>
+    <div class="showcase">
+      <div class="showcase-preview" style="justify-content:center;">
+        <div class="modal-backdrop">
+          <div class="modal">
+            <div class="modal-header">
+              确认删除
+              <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+              确定要删除此项目吗？此操作不可撤销，所有相关数据将永久丢失。
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-ghost btn-sm">取消</button>
+              <button class="btn btn-danger btn-sm" style="border-radius:6px;">删除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="showcase-specs">
+        宽度: <code>420px</code> | 圆角: <code>16px</code> | 阴影: <code>E4</code><br>
+        蒙层: <code>rgba(6,14,26,0.7)</code> | 出现动画: <code>scale 0.95→1 + fade, 200ms spring</code>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Empty State / 空状态</h3>
+    <div class="showcase">
+      <div class="showcase-preview" style="justify-content:center;">
+        <div style="width:320px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:16px;padding:48px 32px;text-align:center;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1E3A5F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px;"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 002 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0022 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <div style="font-size:15px;font-weight:600;margin-bottom:6px;">暂无项目数据</div>
+          <div style="font-size:13px;color:var(--text3);margin-bottom:20px;">点击创建你的第一个项目</div>
+          <button class="btn btn-primary btn-sm">创建项目</button>
+        </div>
+      </div>
+      <div class="showcase-specs">
+        图标: <code>48px, #1E3A5F</code> | 标题: <code>text-heading-sm</code> | 说明: <code>text-body, text-tertiary</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 9. ACCESSIBILITY ===================== -->
+  <section class="section" id="accessibility">
+    <div class="section-header"><span class="section-number">09</span></div>
+    <h2 class="section-title">Accessibility / 无障碍 <span class="badge-new">NEW</span></h2>
+    <p class="section-desc">
+      确保作品集在各种条件下都能被良好地阅读和使用。核心关注色彩对比度、焦点可见性和键盘可访问性。
+    </p>
+
+    <h3 class="sub-title">Color Contrast / 色彩对比度</h3>
+    <div class="contrast-grid" style="margin-bottom:32px;">
+      <div class="contrast-card" style="background:#0A1628;">
+        <div class="contrast-sample" style="color:#FFFFFF;">标题文字 Title</div>
+        <div class="contrast-info" style="color:#8892B0;">#FFFFFF on #0A1628</div>
+        <div class="contrast-info" style="color:#8892B0;">Contrast: <strong style="color:#00D4AA;">15.8:1</strong></div>
+        <span class="contrast-badge badge-pass">AAA PASS</span>
+      </div>
+      <div class="contrast-card" style="background:#0A1628;">
+        <div class="contrast-sample" style="color:#8892B0;">描述文字 Description</div>
+        <div class="contrast-info" style="color:#8892B0;">#8892B0 on #0A1628</div>
+        <div class="contrast-info" style="color:#8892B0;">Contrast: <strong style="color:#00D4AA;">5.2:1</strong></div>
+        <span class="contrast-badge badge-pass">AA PASS</span>
+      </div>
+      <div class="contrast-card" style="background:#0A1628;">
+        <div class="contrast-sample" style="color:#00D4AA;">强调文字 Accent</div>
+        <div class="contrast-info" style="color:#8892B0;">#00D4AA on #0A1628</div>
+        <div class="contrast-info" style="color:#8892B0;">Contrast: <strong style="color:#00D4AA;">7.1:1</strong></div>
+        <span class="contrast-badge badge-pass">AAA PASS</span>
+      </div>
+      <div class="contrast-card" style="background:#0A1628;">
+        <div class="contrast-sample" style="color:#4A5568;">辅助文字 Tertiary</div>
+        <div class="contrast-info" style="color:#8892B0;">#4A5568 on #0A1628</div>
+        <div class="contrast-info" style="color:#8892B0;">Contrast: <strong style="color:#FF6B6B;">2.5:1</strong></div>
+        <span class="contrast-badge badge-fail">FAIL — 仅装饰用途</span>
+      </div>
+      <div class="contrast-card" style="background:#112240;">
+        <div class="contrast-sample" style="color:#8892B0;">次背景上的描述</div>
+        <div class="contrast-info" style="color:#8892B0;">#8892B0 on #112240</div>
+        <div class="contrast-info" style="color:#8892B0;">Contrast: <strong style="color:#F5A623;">4.3:1</strong></div>
+        <span class="contrast-badge badge-warn">AA BORDERLINE</span>
+      </div>
+      <div class="contrast-card" style="background:#0A1628;">
+        <div class="contrast-sample" style="color:#FF6B6B;">错误提示 Error</div>
+        <div class="contrast-info" style="color:#8892B0;">#FF6B6B on #0A1628</div>
+        <div class="contrast-info" style="color:#8892B0;">Contrast: <strong style="color:#00D4AA;">4.8:1</strong></div>
+        <span class="contrast-badge badge-pass">AA PASS</span>
+      </div>
+    </div>
+
+    <div class="showcase">
+      <div class="showcase-title">WCAG 2.1 标准参考</div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:180px;background:var(--bg-secondary);border-radius:8px;padding:16px;text-align:center;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--accent);">≥ 4.5:1</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px;">AA Normal Text</div>
+          <div style="font-size:11px;color:var(--text3);">正文文字最低要求</div>
+        </div>
+        <div style="flex:1;min-width:180px;background:var(--bg-secondary);border-radius:8px;padding:16px;text-align:center;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--accent);">≥ 3:1</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px;">AA Large Text</div>
+          <div style="font-size:11px;color:var(--text3);">18px+ 或 14px+ Bold</div>
+        </div>
+        <div style="flex:1;min-width:180px;background:var(--bg-secondary);border-radius:8px;padding:16px;text-align:center;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--accent2);">≥ 7:1</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px;">AAA Normal Text</div>
+          <div style="font-size:11px;color:var(--text3);">最高无障碍标准</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title" style="margin-top:24px;">Focus & Keyboard / 焦点与键盘</h3>
+    <div class="two-col">
+      <div class="showcase" style="margin:0;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:10px;">Focus Ring 焦点环</div>
+        <div style="font-size:12px;color:var(--text2);line-height:2;">
+          所有可交互元素必须有可见的焦点指示<br>
+          焦点环: <code>2px solid #00D4AA</code>，偏移 <code>2px</code><br>
+          使用 <code>:focus-visible</code> 而非 <code>:focus</code><br>
+          焦点环颜色需要在深浅背景上都可见
+        </div>
+      </div>
+      <div class="showcase" style="margin:0;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:10px;">Keyboard Navigation 键盘导航</div>
+        <div style="font-size:12px;color:var(--text2);line-height:2;">
+          Tab 顺序需符合视觉逻辑<br>
+          所有交互可通过键盘完成<br>
+          Modal 打开时焦点锁定（focus trap）<br>
+          Escape 关闭弹窗/下拉菜单
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 10. RESPONSIVE ===================== -->
+  <section class="section" id="responsive">
+    <div class="section-header"><span class="section-number">10</span></div>
+    <h2 class="section-title">Responsive / 响应式 <span class="badge-new">NEW</span></h2>
+    <p class="section-desc">
+      定义四个标准断点，覆盖移动端到宽屏显示器。作品集以 1920×1080 为主画板，
+      但在线分享时需考虑不同设备的查看体验。
+    </p>
+
+    <div class="showcase">
+      <div class="showcase-title">Breakpoints / 断点定义</div>
+      <div class="bp-bar">
+        <div class="bp-seg" style="flex:768;background:var(--accent);color:var(--bg-deepest);font-weight:700;">Mobile<br><span style="font-size:9px;">0-767px</span></div>
+        <div class="bp-seg" style="flex:256;background:var(--accent2);color:var(--bg-deepest);font-weight:700;">Tablet<br><span style="font-size:9px;">768-1023</span></div>
+        <div class="bp-seg" style="flex:416;background:rgba(245,166,35,0.8);color:var(--bg-deepest);font-weight:700;">Desktop<br><span style="font-size:9px;">1024-1439</span></div>
+        <div class="bp-seg" style="flex:480;background:rgba(255,107,107,0.8);color:var(--bg-deepest);font-weight:700;">Wide<br><span style="font-size:9px;">1440-1920</span></div>
+      </div>
+    </div>
+
+    <div class="bp-info">
+      <div class="bp-card">
+        <div class="bp-name">Mobile 移动端</div>
+        <div class="bp-range">0 — 767px</div>
+        <div class="bp-detail">单列布局<br>折叠导航（汉堡菜单）<br>栅格 4 列 / gutter 16px<br>margin 16px</div>
+      </div>
+      <div class="bp-card">
+        <div class="bp-name">Tablet 平板</div>
+        <div class="bp-range">768 — 1023px</div>
+        <div class="bp-detail">双列布局<br>折叠侧栏<br>栅格 8 列 / gutter 20px<br>margin 24px</div>
+      </div>
+      <div class="bp-card">
+        <div class="bp-name">Desktop 桌面</div>
+        <div class="bp-range">1024 — 1439px</div>
+        <div class="bp-detail">侧栏 + 内容区<br>栅格 12 列 / gutter 24px<br>margin 32px</div>
+      </div>
+      <div class="bp-card">
+        <div class="bp-name">Wide 宽屏</div>
+        <div class="bp-range">1440 — 1920px</div>
+        <div class="bp-detail">完整布局<br>栅格 12 列 / gutter 24px<br>margin 48px<br>max-width 1920px</div>
+      </div>
+    </div>
+
+    <div class="showcase" style="margin-top:24px;">
+      <div class="showcase-title">Responsive Rules / 响应式规则</div>
+      <div style="font-size:12px;color:var(--text2);line-height:2.2;">
+        <strong style="color:var(--text);">布局切换：</strong>卡片网格从 3列(desktop) → 2列(tablet) → 1列(mobile)<br>
+        <strong style="color:var(--text);">导航切换：</strong>顶部导航栏(desktop) → 汉堡菜单(mobile/tablet)<br>
+        <strong style="color:var(--text);">字号适配：</strong>Display 标题 mobile 下缩小至 24px，正文保持 14px<br>
+        <strong style="color:var(--text);">间距适配：</strong>页面 margin 从 48px → 32px → 24px → 16px 逐级递减<br>
+        <strong style="color:var(--text);">表格适配：</strong>移动端表格转为卡片列表或支持横向滚动
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 11. CONTENT GUIDELINES ===================== -->
+  <section class="section" id="content">
+    <div class="section-header"><span class="section-number">11</span></div>
+    <h2 class="section-title">Content / 内容规范 <span class="badge-new">NEW</span></h2>
+    <p class="section-desc">
+      中英文混排的内容规范，确保作品集的文字内容专业、统一、可读。
+    </p>
+
+    <div class="rule-card">
+      <div class="rule-title">中英文间距</div>
+      <div class="rule-good">&#10003; 中英文之间加半角空格</div>
+      <div class="rule-bad">&#10007; 中英文紧贴无空格</div>
+      <div class="rule-example">
+        &#10003; 使用 Figma 进行设计<br>
+        &#10007; 使用Figma进行设计
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-title">数字字体</div>
+      <div class="rule-good">&#10003; 数字统一使用等宽字体 JetBrains Mono</div>
+      <div class="rule-bad">&#10007; 数字跟随正文字体（比例宽度，不对齐）</div>
+      <div class="rule-example">
+        &#10003; 更新时间：<span style="font-family:'JetBrains Mono',monospace;">2024-08-15</span><br>
+        &#10007; 更新时间：2024-08-15 (正文字体)
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-title">标点符号</div>
+      <div class="rule-good">&#10003; 中文语境使用全角标点，英文语境使用半角标点</div>
+      <div class="rule-bad">&#10007; 混用全半角标点</div>
+      <div class="rule-example">
+        &#10003; 设计驱动型产品，让设计更有力量。<br>
+        &#10003; Design for Impact — make design more powerful.<br>
+        &#10007; 设计驱动型产品,让设计更有力量.
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-title">日期格式</div>
+      <div class="rule-good">&#10003; 统一使用 ISO 格式 YYYY-MM-DD</div>
+      <div class="rule-bad">&#10007; 多种日期格式混用</div>
+      <div class="rule-example">
+        &#10003; 2024-08-15<br>
+        &#10007; 2024年8月15日 / 08/15/2024 / Aug 15, 2024
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-title">空状态文案</div>
+      <div class="rule-good">&#10003; 告知用户"为什么是空的" + "如何填充"</div>
+      <div class="rule-bad">&#10007; 只说"没有数据"不给引导</div>
+      <div class="rule-example">
+        &#10003; "暂无项目数据" + "点击创建你的第一个项目"<br>
+        &#10007; "暂无数据"
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-title">按钮文案</div>
+      <div class="rule-good">&#10003; 动词开头，明确操作结果</div>
+      <div class="rule-bad">&#10007; 模糊不清的文案</div>
+      <div class="rule-example">
+        &#10003; "创建项目" / "保存更改" / "删除项目"<br>
+        &#10007; "确定" / "提交" / "好的"
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-title">错误提示</div>
+      <div class="rule-good">&#10003; 说明错误原因 + 提供修正建议</div>
+      <div class="rule-bad">&#10007; 只说"出错了"不给指引</div>
+      <div class="rule-example">
+        &#10003; "项目名称不能为空，请填写后再保存"<br>
+        &#10007; "输入错误" / "Error"
+      </div>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>

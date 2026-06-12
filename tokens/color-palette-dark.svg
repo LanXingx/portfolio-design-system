@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <style>
+      .section-label { font-family: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; fill: #4A5568; }
+      .swatch-name { font-family: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 600; }
+      .swatch-hex { font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace; font-size: 10.5px; font-weight: 400; }
+      .swatch-token { font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace; font-size: 9.5px; font-weight: 400; }
+      .title { font-family: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: 26px; font-weight: 700; fill: #FFFFFF; }
+      .subtitle { font-family: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 400; fill: #8892B0; }
+      .footer-note { font-family: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: 10.5px; font-weight: 400; fill: #4A5568; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="#060E1A"/>
+
+  <!-- Header -->
+  <text x="80" y="44" class="title">Dark Theme Color Palette</text>
+  <text x="80" y="68" class="subtitle">Portfolio Design System  ·  16 Design Tokens  ·  5 Categories</text>
+  <line x1="80" y1="90" x2="1840" y2="90" stroke="#1E3A5F" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- ================================================ -->
+  <!-- GROUP 1: BACKGROUND COLORS (x=80, 4 swatches)    -->
+  <!-- ================================================ -->
+  <g>
+    <text x="80" y="126" class="section-label">BACKGROUND COLORS</text>
+
+    <!-- bg-deepest: #060E1A -->
+    <rect x="80" y="155" width="180" height="95" rx="8" fill="#060E1A" stroke="#2D5F8A" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="80" y="265" class="swatch-name" fill="#FFFFFF">bg-deepest</text>
+    <text x="80" y="281" class="swatch-hex" fill="#8892B0">#060E1A</text>
+    <text x="80" y="295" class="swatch-token" fill="#4A5568">--color-bg-deepest</text>
+
+    <!-- bg-primary: #0A1628 -->
+    <rect x="80" y="315" width="180" height="95" rx="8" fill="#0A1628" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="80" y="425" class="swatch-name" fill="#FFFFFF">bg-primary</text>
+    <text x="80" y="441" class="swatch-hex" fill="#8892B0">#0A1628</text>
+    <text x="80" y="455" class="swatch-token" fill="#4A5568">--color-bg-primary</text>
+
+    <!-- bg-secondary: #112240 -->
+    <rect x="80" y="475" width="180" height="95" rx="8" fill="#112240"/>
+    <text x="80" y="585" class="swatch-name" fill="#FFFFFF">bg-secondary</text>
+    <text x="80" y="601" class="swatch-hex" fill="#8892B0">#112240</text>
+    <text x="80" y="615" class="swatch-token" fill="#4A5568">--color-bg-secondary</text>
+
+    <!-- bg-card: #1A2D4A -->
+    <rect x="80" y="635" width="180" height="95" rx="8" fill="#1A2D4A"/>
+    <text x="80" y="745" class="swatch-name" fill="#FFFFFF">bg-card</text>
+    <text x="80" y="761" class="swatch-hex" fill="#8892B0">#1A2D4A</text>
+    <text x="80" y="775" class="swatch-token" fill="#4A5568">--color-bg-card</text>
+  </g>
+
+  <!-- ================================================ -->
+  <!-- GROUP 2: ACCENT COLORS (x=320, 3 swatches)       -->
+  <!-- ================================================ -->
+  <g>
+    <text x="320" y="126" class="section-label">ACCENT COLORS</text>
+
+    <!-- accent-primary: #00D4AA -->
+    <rect x="320" y="155" width="180" height="95" rx="8" fill="#00D4AA"/>
+    <text x="320" y="265" class="swatch-name" fill="#FFFFFF">accent-primary</text>
+    <text x="320" y="281" class="swatch-hex" fill="#8892B0">#00D4AA</text>
+    <text x="320" y="295" class="swatch-token" fill="#4A5568">--color-accent-primary</text>
+
+    <!-- accent-secondary: #00B4D8 -->
+    <rect x="320" y="315" width="180" height="95" rx="8" fill="#00B4D8"/>
+    <text x="320" y="425" class="swatch-name" fill="#FFFFFF">accent-secondary</text>
+    <text x="320" y="441" class="swatch-hex" fill="#8892B0">#00B4D8</text>
+    <text x="320" y="455" class="swatch-token" fill="#4A5568">--color-accent-secondary</text>
+
+    <!-- accent-glow: rgba(0,212,170,0.15) — shown over bg-primary base -->
+    <rect x="320" y="475" width="180" height="95" rx="8" fill="#0A1628"/>
+    <rect x="320" y="475" width="180" height="95" rx="8" fill="rgba(0,212,170,0.15)" stroke="#00D4AA" stroke-width="1" stroke-dasharray="5,3" stroke-opacity="0.5"/>
+    <text x="320" y="585" class="swatch-name" fill="#FFFFFF">accent-glow</text>
+    <text x="320" y="601" class="swatch-hex" fill="#8892B0">rgba(0,212,170,0.15)</text>
+    <text x="320" y="615" class="swatch-token" fill="#4A5568">--color-accent-glow</text>
+  </g>
+
+  <!-- ================================================ -->
+  <!-- GROUP 3: TEXT COLORS (x=560, 3 swatches)         -->
+  <!-- ================================================ -->
+  <g>
+    <text x="560" y="126" class="section-label">TEXT COLORS</text>
+
+    <!-- text-primary: #FFFFFF -->
+    <rect x="560" y="155" width="180" height="95" rx="8" fill="#FFFFFF"/>
+    <text x="560" y="265" class="swatch-name" fill="#FFFFFF">text-primary</text>
+    <text x="560" y="281" class="swatch-hex" fill="#8892B0">#FFFFFF</text>
+    <text x="560" y="295" class="swatch-token" fill="#4A5568">--color-text-primary</text>
+
+    <!-- text-secondary: #8892B0 -->
+    <rect x="560" y="315" width="180" height="95" rx="8" fill="#8892B0"/>
+    <text x="560" y="425" class="swatch-name" fill="#FFFFFF">text-secondary</text>
+    <text x="560" y="441" class="swatch-hex" fill="#8892B0">#8892B0</text>
+    <text x="560" y="455" class="swatch-token" fill="#4A5568">--color-text-secondary</text>
+
+    <!-- text-tertiary: #4A5568 -->
+    <rect x="560" y="475" width="180" height="95" rx="8" fill="#4A5568"/>
+    <text x="560" y="585" class="swatch-name" fill="#FFFFFF">text-tertiary</text>
+    <text x="560" y="601" class="swatch-hex" fill="#8892B0">#4A5568</text>
+    <text x="560" y="615" class="swatch-token" fill="#4A5568">--color-text-tertiary</text>
+  </g>
+
+  <!-- ================================================ -->
+  <!-- GROUP 4: BORDER COLORS (x=800, 2 swatches)       -->
+  <!-- ================================================ -->
+  <g>
+    <text x="800" y="126" class="section-label">BORDER COLORS</text>
+
+    <!-- border-subtle: #1E3A5F -->
+    <rect x="800" y="155" width="180" height="95" rx="8" fill="#1E3A5F"/>
+    <text x="800" y="265" class="swatch-name" fill="#FFFFFF">border-subtle</text>
+    <text x="800" y="281" class="swatch-hex" fill="#8892B0">#1E3A5F</text>
+    <text x="800" y="295" class="swatch-token" fill="#4A5568">--color-border-subtle</text>
+
+    <!-- border-normal: #2D5F8A -->
+    <rect x="800" y="315" width="180" height="95" rx="8" fill="#2D5F8A"/>
+    <text x="800" y="425" class="swatch-name" fill="#FFFFFF">border-normal</text>
+    <text x="800" y="441" class="swatch-hex" fill="#8892B0">#2D5F8A</text>
+    <text x="800" y="455" class="swatch-token" fill="#4A5568">--color-border-normal</text>
+  </g>
+
+  <!-- ================================================ -->
+  <!-- GROUP 5: SEMANTIC COLORS (x=1040, 4 swatches)    -->
+  <!-- ================================================ -->
+  <g>
+    <text x="1040" y="126" class="section-label">SEMANTIC COLORS</text>
+
+    <!-- success: #00D4AA -->
+    <rect x="1040" y="155" width="180" height="95" rx="8" fill="#00D4AA"/>
+    <text x="1040" y="265" class="swatch-name" fill="#FFFFFF">success</text>
+    <text x="1040" y="281" class="swatch-hex" fill="#8892B0">#00D4AA</text>
+    <text x="1040" y="295" class="swatch-token" fill="#4A5568">--color-success</text>
+
+    <!-- warning: #F5A623 -->
+    <rect x="1040" y="315" width="180" height="95" rx="8" fill="#F5A623"/>
+    <text x="1040" y="425" class="swatch-name" fill="#FFFFFF">warning</text>
+    <text x="1040" y="441" class="swatch-hex" fill="#8892B0">#F5A623</text>
+    <text x="1040" y="455" class="swatch-token" fill="#4A5568">--color-warning</text>
+
+    <!-- error: #FF6B6B -->
+    <rect x="1040" y="475" width="180" height="95" rx="8" fill="#FF6B6B"/>
+    <text x="1040" y="585" class="swatch-name" fill="#FFFFFF">error</text>
+    <text x="1040" y="601" class="swatch-hex" fill="#8892B0">#FF6B6B</text>
+    <text x="1040" y="615" class="swatch-token" fill="#4A5568">--color-error</text>
+
+    <!-- info: #00B4D8 -->
+    <rect x="1040" y="635" width="180" height="95" rx="8" fill="#00B4D8"/>
+    <text x="1040" y="745" class="swatch-name" fill="#FFFFFF">info</text>
+    <text x="1040" y="761" class="swatch-hex" fill="#8892B0">#00B4D8</text>
+    <text x="1040" y="775" class="swatch-token" fill="#4A5568">--color-info</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="80" y1="815" x2="1840" y2="815" stroke="#1E3A5F" stroke-width="0.5" opacity="0.25"/>
+  <text x="80" y="840" class="footer-note">Dashed borders indicate colors shown with visual effects (transparency overlay on bg-primary base, or same-as-background indicator).</text>
+  <text x="80" y="858" class="footer-note">accent-glow is a semi-transparent overlay — swatch displays the effect layered on the bg-primary (#0A1628) background.</text>
+
+  <!-- Right-side reference panel -->
+  <g>
+    <text x="1340" y="126" class="section-label">QUICK REFERENCE</text>
+
+    <rect x="1340" y="155" width="500" height="280" rx="10" fill="#0A1628" stroke="#1E3A5F" stroke-width="0.5"/>
+
+    <text x="1370" y="185" class="swatch-name" fill="#FFFFFF">Color Token Naming Convention</text>
+
+    <text x="1370" y="215" class="swatch-hex" fill="#8892B0">--color-{category}-{variant}</text>
+
+    <text x="1370" y="248" class="swatch-name" fill="#00D4AA">Categories</text>
+    <text x="1370" y="268" class="swatch-hex" fill="#8892B0">bg        Page and surface backgrounds</text>
+    <text x="1370" y="286" class="swatch-hex" fill="#8892B0">accent    Interactive and highlight elements</text>
+    <text x="1370" y="304" class="swatch-hex" fill="#8892B0">text      Typography and icon colors</text>
+    <text x="1370" y="322" class="swatch-hex" fill="#8892B0">border    Dividers, outlines, and strokes</text>
+    <text x="1370" y="340" class="swatch-hex" fill="#8892B0">semantic  Status and feedback colors</text>
+
+    <text x="1370" y="373" class="swatch-name" fill="#00D4AA">Base Layers (darkest to lightest)</text>
+    <text x="1370" y="393" class="swatch-hex" fill="#8892B0">deepest  &#x2192;  primary  &#x2192;  secondary  &#x2192;  card</text>
+    <text x="1370" y="413" class="swatch-hex" fill="#8892B0">#060E1A    #0A1628    #112240       #1A2D4A</text>
+  </g>
+</svg>

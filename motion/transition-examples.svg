@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
+  <defs>
+    <style>
+      text { font-family: 'SF Pro Display', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    </style>
+    <!-- Arrow marker -->
+    <marker id="arrowRight" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#00D4AA"/>
+    </marker>
+    <marker id="arrowDown" markerWidth="6" markerHeight="8" refX="3" refY="8" orient="auto">
+      <path d="M0,0 L6,0 L3,8 Z" fill="#00D4AA"/>
+    </marker>
+    <!-- Color transition gradient -->
+    <linearGradient id="colorTransGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E3A5F"/>
+      <stop offset="100%" stop-color="#00D4AA"/>
+    </linearGradient>
+    <!-- Shadow filter - light -->
+    <filter id="shadowLight" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.2"/>
+    </filter>
+    <!-- Shadow filter - heavy -->
+    <filter id="shadowHeavy" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="500" fill="#0A1628"/>
+
+  <!-- Title -->
+  <text x="450" y="32" fill="white" font-size="16" font-weight="600" text-anchor="middle">Common Transitions / 常用过渡模式</text>
+
+  <!-- ============================================================ -->
+  <!-- ROW 1 — y: 55 to 240 (card height 185)                       -->
+  <!-- Cols: x=27..273, x=300..546, x=573..819                      -->
+  <!-- ============================================================ -->
+
+  <!-- ======================== -->
+  <!-- Card 1: Fade / 淡入淡出   -->
+  <!-- ======================== -->
+  <rect x="27" y="55" width="246" height="185" rx="12" fill="#112240" stroke="#1E3A5F" stroke-width="0.5"/>
+
+  <!-- Card title -->
+  <text x="150" y="80" fill="white" font-size="12" font-weight="600" text-anchor="middle">Fade / 淡入淡出</text>
+
+  <!-- Before state: ghost/dashed rectangle (opacity 0) -->
+  <rect x="47" y="100" width="70" height="50" rx="6" fill="none" stroke="#1E3A5F" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="82" y="165" fill="#475569" font-size="8" text-anchor="middle">opacity: 0</text>
+
+  <!-- Arrow -->
+  <line x1="127" y1="125" x2="153" y2="125" stroke="#00D4AA" stroke-width="1.5" marker-end="url(#arrowRight)"/>
+
+  <!-- After state: solid rectangle (opacity 1) -->
+  <rect x="163" y="100" width="70" height="50" rx="6" fill="#1E3A5F" stroke="#2A4A6F" stroke-width="1"/>
+  <text x="198" y="165" fill="#94A3B8" font-size="8" text-anchor="middle">opacity: 1</text>
+
+  <!-- Technical label -->
+  <rect x="62" y="190" width="176" height="24" rx="6" fill="#0D1B2A"/>
+  <text x="150" y="206" fill="#00D4AA" font-size="9" text-anchor="middle">opacity 0→1, 200ms</text>
+
+  <!-- ======================== -->
+  <!-- Card 2: Slide / 滑入滑出  -->
+  <!-- ======================== -->
+  <rect x="300" y="55" width="246" height="185" rx="12" fill="#112240" stroke="#1E3A5F" stroke-width="0.5"/>
+
+  <!-- Card title -->
+  <text x="423" y="80" fill="white" font-size="12" font-weight="600" text-anchor="middle">Slide / 滑入滑出</text>
+
+  <!-- Before state: dashed rectangle (shifted left) -->
+  <rect x="315" y="100" width="70" height="50" rx="6" fill="none" stroke="#1E3A5F" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="350" y="165" fill="#475569" font-size="8" text-anchor="middle">before</text>
+
+  <!-- Arrow showing horizontal movement -->
+  <line x1="395" y1="125" x2="428" y2="125" stroke="#00D4AA" stroke-width="1.5" marker-end="url(#arrowRight)"/>
+
+  <!-- After state: solid rectangle (shifted right) -->
+  <rect x="438" y="100" width="70" height="50" rx="6" fill="#1E3A5F" stroke="#2A4A6F" stroke-width="1"/>
+  <text x="473" y="165" fill="#94A3B8" font-size="8" text-anchor="middle">after</text>
+
+  <!-- Technical label -->
+  <rect x="320" y="190" width="206" height="24" rx="6" fill="#0D1B2A"/>
+  <text x="423" y="206" fill="#00D4AA" font-size="9" text-anchor="middle">translateX, 250ms decelerate</text>
+
+  <!-- ======================== -->
+  <!-- Card 3: Scale / 缩放      -->
+  <!-- ======================== -->
+  <rect x="573" y="55" width="246" height="185" rx="12" fill="#112240" stroke="#1E3A5F" stroke-width="0.5"/>
+
+  <!-- Card title -->
+  <text x="696" y="80" fill="white" font-size="12" font-weight="600" text-anchor="middle">Scale / 缩放</text>
+
+  <!-- Before state: small rectangle -->
+  <rect x="611" y="108" width="46" height="34" rx="5" fill="none" stroke="#1E3A5F" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="634" y="158" fill="#475569" font-size="8" text-anchor="middle">0.95</text>
+
+  <!-- Arrow -->
+  <line x1="667" y1="125" x2="700" y2="125" stroke="#00D4AA" stroke-width="1.5" marker-end="url(#arrowRight)"/>
+
+  <!-- After state: larger rectangle -->
+  <rect x="710" y="100" width="70" height="50" rx="6" fill="#1E3A5F" stroke="#2A4A6F" stroke-width="1"/>
+  <text x="745" y="165" fill="#94A3B8" font-size="8" text-anchor="middle">1.0</text>
+
+  <!-- Technical label -->
+  <rect x="600" y="190" width="192" height="24" rx="6" fill="#0D1B2A"/>
+  <text x="696" y="206" fill="#00D4AA" font-size="9" text-anchor="middle">scale 0.95→1, 200ms spring</text>
+
+  <!-- ============================================================ -->
+  <!-- ROW 2 — y: 260 to 445 (card height 185)                      -->
+  <!-- ============================================================ -->
+
+  <!-- ======================== -->
+  <!-- Card 4: Expand / 展开折叠 -->
+  <!-- ======================== -->
+  <rect x="27" y="260" width="246" height="185" rx="12" fill="#112240" stroke="#1E3A5F" stroke-width="0.5"/>
+
+  <!-- Card title -->
+  <text x="150" y="285" fill="white" font-size="12" font-weight="600" text-anchor="middle">Expand / 展开折叠</text>
+
+  <!-- Before state: short rectangle -->
+  <rect x="47" y="310" width="70" height="28" rx="5" fill="none" stroke="#1E3A5F" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="82" y="355" fill="#475569" font-size="8" text-anchor="middle">collapsed</text>
+
+  <!-- Arrow showing vertical growth -->
+  <line x1="127" y1="335" x2="153" y2="335" stroke="#00D4AA" stroke-width="1.5" marker-end="url(#arrowRight)"/>
+
+  <!-- After state: tall rectangle -->
+  <rect x="163" y="300" width="70" height="65" rx="6" fill="#1E3A5F" stroke="#2A4A6F" stroke-width="1"/>
+  <text x="198" y="380" fill="#94A3B8" font-size="8" text-anchor="middle">expanded</text>
+
+  <!-- Vertical expansion indicator arrows -->
+  <line x1="240" y1="310" x2="240" y2="356" stroke="#00D4AA" stroke-width="1" stroke-dasharray="2,2"/>
+  <polygon points="237,310 243,310 240,305" fill="#00D4AA" opacity="0.6"/>
+  <polygon points="237,356 243,356 240,361" fill="#00D4AA" opacity="0.6"/>
+
+  <!-- Technical label -->
+  <rect x="42" y="395" width="216" height="24" rx="6" fill="#0D1B2A"/>
+  <text x="150" y="411" fill="#00D4AA" font-size="9" text-anchor="middle">height auto, 250ms decelerate</text>
+
+  <!-- ======================== -->
+  <!-- Card 5: Color / 颜色过渡  -->
+  <!-- ======================== -->
+  <rect x="300" y="260" width="246" height="185" rx="12" fill="#112240" stroke="#1E3A5F" stroke-width="0.5"/>
+
+  <!-- Card title -->
+  <text x="423" y="285" fill="white" font-size="12" font-weight="600" text-anchor="middle">Color / 颜色过渡</text>
+
+  <!-- Before state: rectangle with original color -->
+  <rect x="315" y="305" width="70" height="50" rx="6" fill="#1E3A5F" stroke="#2A4A6F" stroke-width="1"/>
+  <text x="350" y="370" fill="#475569" font-size="8" text-anchor="middle">#1E3A5F</text>
+
+  <!-- Arrow -->
+  <line x1="395" y1="330" x2="428" y2="330" stroke="#00D4AA" stroke-width="1.5" marker-end="url(#arrowRight)"/>
+
+  <!-- After state: rectangle with new color -->
+  <rect x="438" y="305" width="70" height="50" rx="6" fill="#00D4AA" stroke="#00BFA5" stroke-width="1"/>
+  <text x="473" y="370" fill="#94A3B8" font-size="8" text-anchor="middle">#00D4AA</text>
+
+  <!-- Color transition gradient bar between -->
+  <rect x="335" y="385" width="176" height="6" rx="3" fill="url(#colorTransGrad)" opacity="0.6"/>
+
+  <!-- Technical label -->
+  <rect x="335" y="395" width="176" height="24" rx="6" fill="#0D1B2A"/>
+  <text x="423" y="411" fill="#00D4AA" font-size="9" text-anchor="middle">background-color, 150ms</text>
+
+  <!-- ======================== -->
+  <!-- Card 6: Shadow / 阴影过渡 -->
+  <!-- ======================== -->
+  <rect x="573" y="260" width="246" height="185" rx="12" fill="#112240" stroke="#1E3A5F" stroke-width="0.5"/>
+
+  <!-- Card title -->
+  <text x="696" y="285" fill="white" font-size="12" font-weight="600" text-anchor="middle">Shadow / 阴影过渡</text>
+
+  <!-- Before state: rectangle with light shadow -->
+  <rect x="611" y="305" width="65" height="45" rx="6" fill="#1E3A5F" stroke="#2A4A6F" stroke-width="1" filter="url(#shadowLight)"/>
+  <text x="643" y="367" fill="#475569" font-size="8" text-anchor="middle">shadow-sm</text>
+
+  <!-- Arrow -->
+  <line x1="686" y1="327" x2="712" y2="327" stroke="#00D4AA" stroke-width="1.5" marker-end="url(#arrowRight)"/>
+
+  <!-- After state: rectangle with heavy shadow -->
+  <rect x="722" y="300" width="70" height="50" rx="6" fill="#1E3A5F" stroke="#2A4A6F" stroke-width="1" filter="url(#shadowHeavy)"/>
+  <text x="757" y="367" fill="#94A3B8" font-size="8" text-anchor="middle">shadow-lg</text>
+
+  <!-- Technical label -->
+  <rect x="608" y="395" width="176" height="24" rx="6" fill="#0D1B2A"/>
+  <text x="696" y="411" fill="#00D4AA" font-size="9" text-anchor="middle">box-shadow, 200ms</text>
+
+  <!-- ============================================================ -->
+  <!-- Footer note                                                   -->
+  <!-- ============================================================ -->
+  <text x="450" y="480" fill="#334155" font-size="9" text-anchor="middle">所有过渡均使用 Standard 缓动曲线，除非特别标注</text>
+  <text x="450" y="494" fill="#334155" font-size="8" text-anchor="middle">All transitions use Standard easing unless otherwise noted</text>
+</svg>

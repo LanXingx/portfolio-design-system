@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+  <defs>
+    <style>
+      text { font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="700" fill="#0A1628"/>
+
+  <!-- Title -->
+  <text x="40" y="44" fill="#FFFFFF" font-size="22" font-weight="600">Form Components / 表单组件</text>
+  <line x1="40" y1="58" x2="860" y2="58" stroke="#1E3A5F" stroke-width="1"/>
+
+  <!-- ========== Row 1: Text Input ========== -->
+  <!-- Row type label -->
+  <text x="40" y="92" fill="#00D4AA" font-size="11" font-weight="500" letter-spacing="0.5">TEXT INPUT</text>
+  <text x="40" y="108" fill="#8892B0" font-size="12">文本输入</text>
+
+  <!-- Field label -->
+  <text x="220" y="96" fill="#8892B0" font-size="12">项目名称 <tspan fill="#FF6B6B">*</tspan></text>
+  <!-- Input field -->
+  <rect x="220" y="106" width="320" height="40" rx="8" fill="#112240" stroke="#1E3A5F" stroke-width="1"/>
+  <text x="232" y="130" fill="#4A5568" font-size="13">请输入项目名称</text>
+
+  <!-- ========== Row 2: Select ========== -->
+  <text x="40" y="178" fill="#00D4AA" font-size="11" font-weight="500" letter-spacing="0.5">SELECT</text>
+  <text x="40" y="194" fill="#8892B0" font-size="12">下拉选择</text>
+
+  <text x="220" y="182" fill="#8892B0" font-size="12">项目类型 <tspan fill="#FF6B6B">*</tspan></text>
+  <rect x="220" y="192" width="320" height="40" rx="8" fill="#112240" stroke="#1E3A5F" stroke-width="1"/>
+  <text x="232" y="216" fill="#FFFFFF" font-size="13">UI/UX 设计</text>
+  <!-- Chevron down icon -->
+  <polyline points="518,208 524,216 530,208" fill="none" stroke="#8892B0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ========== Row 3: Search Input ========== -->
+  <text x="40" y="264" fill="#00D4AA" font-size="11" font-weight="500" letter-spacing="0.5">SEARCH INPUT</text>
+  <text x="40" y="280" fill="#8892B0" font-size="12">搜索框</text>
+
+  <rect x="220" y="278" width="320" height="40" rx="8" fill="#112240" stroke="#1E3A5F" stroke-width="1"/>
+  <!-- Search icon: circle + handle -->
+  <circle cx="240" cy="296" r="6" fill="none" stroke="#4A5568" stroke-width="1.5"/>
+  <line x1="244.5" y1="300.5" x2="249" y2="305" stroke="#4A5568" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Placeholder text (indented for icon) -->
+  <text x="258" y="302" fill="#4A5568" font-size="13">搜索项目...</text>
+
+  <!-- ========== Row 4: Textarea ========== -->
+  <text x="40" y="350" fill="#00D4AA" font-size="11" font-weight="500" letter-spacing="0.5">TEXTAREA</text>
+  <text x="40" y="366" fill="#8892B0" font-size="12">多行文本</text>
+
+  <text x="220" y="354" fill="#8892B0" font-size="12">项目描述</text>
+  <rect x="220" y="364" width="320" height="100" rx="8" fill="#112240" stroke="#1E3A5F" stroke-width="1"/>
+  <text x="232" y="388" fill="#4A5568" font-size="13">请输入项目描述...</text>
+  <text x="232" y="408" fill="#4A5568" font-size="13">例如：项目目标、主要功能等</text>
+  <!-- Resize handle indicator (bottom-right corner) -->
+  <line x1="530" y1="456" x2="534" y2="452" stroke="#4A5568" stroke-width="1" stroke-linecap="round"/>
+  <line x1="530" y1="460" x2="538" y2="452" stroke="#4A5568" stroke-width="1" stroke-linecap="round"/>
+
+  <!-- ========== Row 5: Toggle ========== -->
+  <text x="40" y="496" fill="#00D4AA" font-size="11" font-weight="500" letter-spacing="0.5">TOGGLE</text>
+  <text x="40" y="512" fill="#8892B0" font-size="12">开关</text>
+
+  <!-- OFF Toggle: track + knob at left -->
+  <rect x="220" y="498" width="40" height="22" rx="11" fill="#1E3A5F"/>
+  <circle cx="231" cy="509" r="9" fill="#FFFFFF"/>
+  <text x="270" y="513" fill="#8892B0" font-size="13">关闭通知</text>
+
+  <!-- ON Toggle: track + knob at right -->
+  <rect x="380" y="498" width="40" height="22" rx="11" fill="#00D4AA"/>
+  <circle cx="409" cy="509" r="9" fill="#FFFFFF"/>
+  <text x="430" y="513" fill="#FFFFFF" font-size="13">启用通知</text>
+
+  <!-- ========== Row 6: Checkbox ========== -->
+  <text x="40" y="578" fill="#00D4AA" font-size="11" font-weight="500" letter-spacing="0.5">CHECKBOX</text>
+  <text x="40" y="594" fill="#8892B0" font-size="12">复选框</text>
+
+  <!-- Unchecked -->
+  <rect x="220" y="578" width="16" height="16" rx="4" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  <text x="244" y="591" fill="#FFFFFF" font-size="13">选项一</text>
+
+  <!-- Checked (accent bg + white checkmark) -->
+  <rect x="310" y="578" width="16" height="16" rx="4" fill="#00D4AA"/>
+  <polyline points="313,586 316,590 323,582" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="334" y="591" fill="#FFFFFF" font-size="13">选项二</text>
+
+  <!-- Disabled -->
+  <rect x="400" y="578" width="16" height="16" rx="4" fill="#4A5568" opacity="0.3"/>
+  <text x="424" y="591" fill="#4A5568" font-size="13">已禁用</text>
+
+  <!-- ========== Row 7: Radio ========== -->
+  <text x="40" y="656" fill="#00D4AA" font-size="11" font-weight="500" letter-spacing="0.5">RADIO</text>
+  <text x="40" y="672" fill="#8892B0" font-size="12">单选</text>
+
+  <!-- Unselected -->
+  <circle cx="228" cy="656" r="8" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  <text x="244" y="660" fill="#FFFFFF" font-size="13">选项 A</text>
+
+  <!-- Selected (accent border + inner dot) -->
+  <circle cx="318" cy="656" r="8" fill="none" stroke="#00D4AA" stroke-width="1.5"/>
+  <circle cx="318" cy="656" r="4" fill="#00D4AA"/>
+  <text x="334" y="660" fill="#FFFFFF" font-size="13">选项 B</text>
+
+  <!-- Disabled -->
+  <circle cx="408" cy="656" r="8" fill="none" stroke="#4A5568" stroke-width="1.5" opacity="0.5"/>
+  <text x="424" y="660" fill="#4A5568" font-size="13">已禁用</text>
+
+</svg>

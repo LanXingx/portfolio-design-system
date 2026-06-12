@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;display=swap');
+    </style>
+    <!-- Focus ring glow -->
+    <filter id="inputFocusGlow" x="-10%" y="-40%" width="120%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/>
+      <feFlood flood-color="#00D4AA" flood-opacity="0.2" result="color"/>
+      <feComposite in="color" in2="blur" operator="in" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Error ring glow -->
+    <filter id="inputErrorGlow" x="-10%" y="-40%" width="120%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/>
+      <feFlood flood-color="#FF6B6B" flood-opacity="0.15" result="color"/>
+      <feComposite in="color" in2="blur" operator="in" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="500" fill="#0A1628"/>
+
+  <!-- Header -->
+  <text x="40" y="26" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#8892B0" font-weight="600" letter-spacing="3">INPUT STATES</text>
+  <line x1="40" y1="36" x2="860" y2="36" stroke="#1E3A5F" stroke-width="0.5"/>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- Row 1: DEFAULT                                  -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="24" y="79" font-family="'Courier New', monospace" font-size="10" fill="#4A5568" letter-spacing="1.5">DEFAULT</text>
+  <!-- Input field -->
+  <rect x="200" y="58" width="300" height="42" rx="8" fill="#112240" stroke="#1E3A5F" stroke-width="1"/>
+  <text x="216" y="84" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#4A5568">请输入内容...</text>
+  <!-- CSS annotation -->
+  <text x="876" y="76" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">bg: #112240 | border: 1px #1E3A5F</text>
+  <text x="876" y="90" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">radius: 8px | width: 300px</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- Row 2: HOVER                                    -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="24" y="164" font-family="'Courier New', monospace" font-size="10" fill="#4A5568" letter-spacing="1.5">HOVER</text>
+  <!-- Input field with hover border -->
+  <rect x="200" y="143" width="300" height="42" rx="8" fill="#112240" stroke="#2D5F8A" stroke-width="1"/>
+  <text x="216" y="169" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#4A5568">请输入内容...</text>
+  <!-- CSS annotation -->
+  <text x="876" y="161" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">border: 1px #2D5F8A</text>
+  <text x="876" y="175" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">transition: border-color 0.2s ease</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- Row 3: FOCUS                                    -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="24" y="249" font-family="'Courier New', monospace" font-size="10" fill="#4A5568" letter-spacing="1.5">FOCUS</text>
+  <!-- Input field with focus state and glow -->
+  <g filter="url(#inputFocusGlow)">
+    <rect x="200" y="228" width="300" height="42" rx="8" fill="#112240" stroke="#00D4AA" stroke-width="1"/>
+  </g>
+  <!-- Placeholder text (slightly faded) -->
+  <text x="216" y="254" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#4A5568" opacity="0.5">请输入内容...</text>
+  <!-- Blinking cursor line -->
+  <line x1="214" y1="238" x2="214" y2="260" stroke="#00D4AA" stroke-width="1.5">
+    <animate attributeName="opacity" values="1;1;0;0" dur="1.2s" repeatCount="indefinite" keyTimes="0;0.45;0.5;1"/>
+  </line>
+  <!-- CSS annotation -->
+  <text x="876" y="246" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">border: 1px #00D4AA</text>
+  <text x="876" y="260" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">box-shadow: 0 0 8px rgba(0,212,170,0.2)</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- Row 4: ERROR                                    -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="24" y="339" font-family="'Courier New', monospace" font-size="10" fill="#4A5568" letter-spacing="1.5">ERROR</text>
+  <!-- Input field with error state -->
+  <g filter="url(#inputErrorGlow)">
+    <rect x="200" y="318" width="300" height="42" rx="8" fill="#112240" stroke="#FF6B6B" stroke-width="1"/>
+  </g>
+  <!-- Error text inside input -->
+  <text x="216" y="344" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#FF6B6B" opacity="0.7">请输入内容...</text>
+  <!-- Error icon -->
+  <g transform="translate(478, 339)">
+    <circle r="8" fill="none" stroke="#FF6B6B" stroke-width="1.2"/>
+    <text x="0" y="4" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#FF6B6B" text-anchor="middle" font-weight="700">!</text>
+  </g>
+  <!-- Error message below input -->
+  <text x="200" y="376" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#FF6B6B">请填写必填字段</text>
+  <!-- CSS annotation -->
+  <text x="876" y="336" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">border: 1px #FF6B6B</text>
+  <text x="876" y="350" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">error-msg: 12px #FF6B6B</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- Row 5: DISABLED                                 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="24" y="424" font-family="'Courier New', monospace" font-size="10" fill="#4A5568" letter-spacing="1.5">DISABLED</text>
+  <!-- Input field disabled -->
+  <rect x="200" y="405" width="300" height="42" rx="8" fill="#0A1628" stroke="#1E3A5F" stroke-width="1" opacity="0.6"/>
+  <text x="216" y="431" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#4A5568" opacity="0.6">请输入内容...</text>
+  <!-- Lock icon to indicate disabled -->
+  <g transform="translate(478, 426)" opacity="0.5">
+    <rect x="-5" y="-2" width="10" height="8" rx="2" fill="none" stroke="#4A5568" stroke-width="1.2"/>
+    <path d="M-3,-2 L-3,-5 A3,3 0 0,1 3,-5 L3,-2" fill="none" stroke="#4A5568" stroke-width="1.2"/>
+  </g>
+  <!-- CSS annotation -->
+  <text x="876" y="422" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">bg: #0A1628 | border: 1px #1E3A5F</text>
+  <text x="876" y="436" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#1E3A5F" text-anchor="end">opacity: 0.6 | pointer-events: none</text>
+
+  <!-- Footer -->
+  <line x1="40" y1="470" x2="860" y2="470" stroke="#1E3A5F" stroke-width="0.5"/>
+  <text x="450" y="490" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#4A5568" text-anchor="middle" letter-spacing="1">INPUT FIELD — INTERACTIVE STATES</text>
+</svg>
